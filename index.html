@@ -967,6 +967,7 @@ const KR_DETIK_PER_LAJUR=15;          /* waktu kerja yang tertulis di layar & di
 const KR_EKSTRA_AWAL=1;               /* +1 detik di awal lajur (durasi nyata dipertahankan) */
 const KR_EKSTRA_AKHIR=1;              /* +1 detik di akhir lajur (durasi nyata dipertahankan) */
 const KR_DURASI_LAJUR=KR_DETIK_PER_LAJUR+KR_EKSTRA_AWAL+KR_EKSTRA_AKHIR;   /* durasi nyata tiap lajur */
+const KR_GRACE_MS=400;               /* jawaban terakhir yang masuk ≤0,4 dtk setelah waktu lajur habis tetap dihitung (maks 1 per lajur) */
 const KR_PINDAH_MS=2000;              /* lama aba-aba PINDAH — layar & input DIBEKUKAN TOTAL selama ini,
                                          dan jam lajur baru baru mulai berjalan sesudahnya */
 const KR_LAJUR_PENUH=50;              /* baku */
@@ -1181,7 +1182,7 @@ const stage=$('#stage');
 let nvTimer=null;
 function go(v){tick();S.view=v;render();saveDraft();window.scrollTo({top:0,behavior:'smooth'})}
 function render(){clearInterval(nvTimer);({id:renderId,nvi:renderNvi,nv:renderNv,kri:renderKri,kr:renderKri,dci:renderDci,dc:renderDc,ppi:renderPpi,pp:renderPp})[S.view]();renderBanner();const h=$('#openHint');if(h)h.style.display=S.view==='id'?'':'none'}
-const STEPS=[['Tes Pola Gambar','30 menit'],['Tes Cepat Cermat','±15 menit'],['Gaya Perilaku','±10 menit'],['Preferensi Kerja','±15 menit']];
+const STEPS=[['Tes Pola Gambar','30 menit'],['Tes Cepat Cermat','±18 menit'],['Gaya Perilaku','±10 menit'],['Preferensi Kerja','±15 menit']];
 function stepper(cur){return `<div class="stepper">${STEPS.map((s,i)=>`<span class="stp${i<cur?' ok':i===cur?' cur':''}"><b>${i<cur?'✓':i+1}</b>${esc(s[0])}</span>`).join('')}</div>`}
 function renderId(){
   stage.innerHTML=`<div class="tcard"><div class="idhead"><span class="idico">✦</span><div><span class="kick">Psikotes Online · Seleksi Digital Marketing</span><h2>Data Identitas Peserta</h2><p>Lengkapi data berikut, lalu ikuti arahan pengawas Zoom.</p></div></div>
@@ -1191,7 +1192,7 @@ function renderId(){
    <label class="fld full"><span>Tanggal Tes</span><input class="in" type="text" readonly value="${esc(fmtTgl(S.a.tgl))}"></label></div>
    <div class="pet"><b>Petunjuk umum:</b><ul>
    <li>Psikotes terdiri dari <b>4 bagian</b> yang dikerjakan berurutan, total sekitar <b>75–85 menit</b>.</li>
-   <li><b>Bagian 1 · Tes Pola Gambar</b> (39 soal, <b>30 menit</b>) dan <b>Bagian 2 · Tes Cepat Cermat</b> (±15 menit) memakai waktu. Siapkan diri sebelum menekan Mulai.</li>
+   <li><b>Bagian 1 · Tes Pola Gambar</b> (39 soal, <b>30 menit</b>) dan <b>Bagian 2 · Tes Cepat Cermat</b> (±18 menit) memakai waktu. Siapkan diri sebelum menekan Mulai.</li>
    <li><b>Bagian 3 · Gaya Perilaku</b> dan <b>Bagian 4 · Preferensi Kerja</b> tidak memakai batas waktu dan tidak ada jawaban benar/salah. Jawab jujur dan spontan.</li>
    <li>Kerjakan <b>sendiri</b>, kamera Zoom menyala, tanpa membuka aplikasi lain. Pakai <b>laptop</b> bila ada (HP tetap bisa).</li>
    <li>Jawaban <b>tersimpan otomatis</b>. Jangan me-refresh halaman saat Bagian 2 berjalan; bila terputus, Bagian 2 diulang dari awal dan tercatat.</li>
@@ -1249,7 +1250,7 @@ function pickNv(o){const i=S.q,prev=S.nv.r[i];if(prev===o)return;if(prev!=='-')S
 let KR=null,krTimer=null,krFreeze=0;
 function renderKri(){
   S.view='kri';
-  stage.innerHTML=`<div class="tcard">${stepper(1)}<div class="idhead b2"><span class="idico">2</span><div><span class="kick">Bagian 2 dari 4 · 50 lajur × 15 detik · ±15 menit</span><h2>Tes Cepat Cermat</h2><p>Mengukur kecepatan, ketelitian, kestabilan, dan daya tahan kerja.</p></div></div>
+  stage.innerHTML=`<div class="tcard">${stepper(1)}<div class="idhead b2"><span class="idico">2</span><div><span class="kick">Bagian 2 dari 4 · 50 lajur × 15 detik · ±18 menit</span><h2>Tes Cepat Cermat</h2><p>Mengukur kecepatan, ketelitian, kestabilan, dan daya tahan kerja.</p></div></div>
    ${window._krPutus||S.kr.ulang?`<div class="ph-err">⚠ Bagian 2 sebelumnya terputus (halaman ditutup/di-refresh). Bagian ini dimulai ulang dari awal dan tercatat untuk asesor.</div>`:''}
    <div class="pet"><b>Cara mengerjakan:</b><ul>
    <li>Di layar muncul <b>dua angka</b>. Jumlahkan, lalu <b>ketik angka satuannya saja</b>. Contoh: <span class="kr-example">7 + 8 = 15 → ketik 5</span> <span class="kr-example">4 + 3 = 7 → ketik 7</span></li>
@@ -1286,10 +1287,17 @@ function krRender(){if(!KR)return;const col=KR.soal[KR.lajur],p=Math.min(KR.pos,
 function krTick(){if(!KR)return;const sisa=KR_DURASI_LAJUR-(Date.now()-KR.tLajur)/1000;const t=$('#krTick');
   if(t){const p=Math.max(0,Math.min(1,sisa/KR_DURASI_LAJUR));t.style.width=(p*100)+'%';t.className='kr-tick'+(sisa<=3?' crit':sisa<=6?' warn':'')}
   if(sisa<=0)krNext()}
-function krNext(){if(!KR)return;KR.lajur++;if(KR.lajur>=KR.n){krFinish();return}KR.pos=0;
+function krNext(){if(!KR||KR.closing)return;
+  const tEnd=KR.tLajur+KR_DURASI_LAJUR*1000;KR.prev={lajur:KR.lajur,pos:KR.pos,tEnd,used:false};
+  if(KR.lajur+1>=KR.n){KR.closing=true;setTimeout(krFinish,KR_GRACE_MS);return}
+  KR.lajur++;KR.pos=0;
   krFreeze=Date.now()+KR_PINDAH_MS;KR.tLajur=Date.now()+KR_PINDAH_MS;const pd=$('#krPindah');if(pd){pd.hidden=false;setTimeout(()=>{pd.hidden=true},KR_PINDAH_MS)}krRender()}
-function krInput(d){if(!KR)return;if(Date.now()<krFreeze||Date.now()<KR.tLajur)return;
-  if(KR_DURASI_LAJUR-(Date.now()-KR.tLajur)/1000<=0){krNext();return}
+function krCatat(l,p,d){const col=KR.soal[l];if(p>col.length-2)return false;KR.ans[l][p]=d;return true}
+function krInput(d){if(!KR)return;const now=Date.now(),pv=KR.prev;
+  /* 1 jawaban terakhir yang masuk tepat saat/sesudah layar PINDAH muncul tetap dihitung ke lajur yang baru berakhir */
+  if(pv&&!pv.used&&now<=pv.tEnd+KR_GRACE_MS&&(KR.closing||now<krFreeze)){pv.used=true;if(krCatat(pv.lajur,pv.pos,d))pv.pos++;return}
+  if(KR.closing||now<krFreeze||now<KR.tLajur)return;
+  if(KR_DURASI_LAJUR-(now-KR.tLajur)/1000<=0){const l=KR.lajur,p=KR.pos;const ok=krCatat(l,p,d);krNext();if(KR&&KR.prev){KR.prev.used=true;if(ok)KR.prev.pos=p+1}return}
   const col=KR.soal[KR.lajur];if(KR.pos>col.length-2)return;
   const b=document.querySelector('#krPad .kr-key[data-d="'+d+'"]');if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),110)}
   KR.ans[KR.lajur][KR.pos]=d;KR.pos++;krRender()}
