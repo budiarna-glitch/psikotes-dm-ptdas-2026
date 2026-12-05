@@ -698,7 +698,7 @@ table.kt{width:100%;border-collapse:collapse;font-size:14px}table.kt th,table.kt
 .krcard .kr-key-nol{grid-column:auto!important}
 
 
-/* PINDAH: layar hitam penuh 2 detik, tulisan putih besar */
+/* PINDAH: layar hitam penuh 1 detik, tulisan putih besar */
 #krPindah.kr-pindah{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#000!important;color:#fff!important;opacity:1!important;pointer-events:auto!important;border-radius:0!important;margin:0!important;font:900 min(19vw,30vh)/1 var(--f-display),system-ui,sans-serif!important;letter-spacing:.06em!important;text-shadow:none!important}
 #krPindah.kr-pindah::after{display:none!important}
 #krPindah.kr-pindah[hidden]{display:none!important}
@@ -968,7 +968,7 @@ const KR_EKSTRA_AWAL=1;               /* +1 detik di awal lajur (durasi nyata di
 const KR_EKSTRA_AKHIR=1;              /* +1 detik di akhir lajur (durasi nyata dipertahankan) */
 const KR_DURASI_LAJUR=KR_DETIK_PER_LAJUR+KR_EKSTRA_AWAL+KR_EKSTRA_AKHIR;   /* durasi nyata tiap lajur */
 const KR_GRACE_MS=400;               /* jawaban terakhir yang masuk ≤0,4 dtk setelah waktu lajur habis tetap dihitung (maks 1 per lajur) */
-const KR_PINDAH_MS=2000;              /* lama aba-aba PINDAH — layar & input DIBEKUKAN TOTAL selama ini,
+const KR_PINDAH_MS=1000;              /* lama aba-aba PINDAH — layar & input DIBEKUKAN TOTAL selama ini,
                                          dan jam lajur baru baru mulai berjalan sesudahnya */
 const KR_LAJUR_PENUH=50;              /* baku */
 const KR_MODE_LAJUR={normal:50,latihan10:10,latihan5:5};
@@ -1182,7 +1182,7 @@ const stage=$('#stage');
 let nvTimer=null;
 function go(v){tick();S.view=v;render();saveDraft();window.scrollTo({top:0,behavior:'smooth'})}
 function render(){clearInterval(nvTimer);({id:renderId,nvi:renderNvi,nv:renderNv,kri:renderKri,kr:renderKri,dci:renderDci,dc:renderDc,ppi:renderPpi,pp:renderPp})[S.view]();renderBanner();const h=$('#openHint');if(h)h.style.display=S.view==='id'?'':'none'}
-const STEPS=[['Tes Pola Gambar','30 menit'],['Tes Cepat Cermat','±18 menit'],['Gaya Perilaku','±10 menit'],['Preferensi Kerja','±15 menit']];
+const STEPS=[['Tes Pola Gambar','30 menit'],['Tes Cepat Cermat','±17 menit'],['Gaya Perilaku','±10 menit'],['Preferensi Kerja','±15 menit']];
 function stepper(cur){return `<div class="stepper">${STEPS.map((s,i)=>`<span class="stp${i<cur?' ok':i===cur?' cur':''}"><b>${i<cur?'✓':i+1}</b>${esc(s[0])}</span>`).join('')}</div>`}
 function renderId(){
   stage.innerHTML=`<div class="tcard"><div class="idhead"><span class="idico">✦</span><div><span class="kick">Psikotes Online · Seleksi Digital Marketing</span><h2>Data Identitas Peserta</h2><p>Lengkapi data berikut, lalu ikuti arahan pengawas Zoom.</p></div></div>
@@ -1192,7 +1192,7 @@ function renderId(){
    <label class="fld full"><span>Tanggal Tes</span><input class="in" type="text" readonly value="${esc(fmtTgl(S.a.tgl))}"></label></div>
    <div class="pet"><b>Petunjuk umum:</b><ul>
    <li>Psikotes terdiri dari <b>4 bagian</b> yang dikerjakan berurutan, total sekitar <b>75–85 menit</b>.</li>
-   <li><b>Bagian 1 · Tes Pola Gambar</b> (39 soal, <b>30 menit</b>) dan <b>Bagian 2 · Tes Cepat Cermat</b> (±18 menit) memakai waktu. Siapkan diri sebelum menekan Mulai.</li>
+   <li><b>Bagian 1 · Tes Pola Gambar</b> (39 soal, <b>30 menit</b>) dan <b>Bagian 2 · Tes Cepat Cermat</b> (±17 menit) memakai waktu. Siapkan diri sebelum menekan Mulai.</li>
    <li><b>Bagian 3 · Gaya Perilaku</b> dan <b>Bagian 4 · Preferensi Kerja</b> tidak memakai batas waktu dan tidak ada jawaban benar/salah. Jawab jujur dan spontan.</li>
    <li>Kerjakan <b>sendiri</b>, kamera Zoom menyala, tanpa membuka aplikasi lain. Pakai <b>laptop</b> bila ada (HP tetap bisa).</li>
    <li>Jawaban <b>tersimpan otomatis</b>. Jangan me-refresh halaman saat Bagian 2 berjalan; bila terputus, Bagian 2 diulang dari awal dan tercatat.</li>
@@ -1250,12 +1250,12 @@ function pickNv(o){const i=S.q,prev=S.nv.r[i];if(prev===o)return;if(prev!=='-')S
 let KR=null,krTimer=null,krFreeze=0;
 function renderKri(){
   S.view='kri';
-  stage.innerHTML=`<div class="tcard">${stepper(1)}<div class="idhead b2"><span class="idico">2</span><div><span class="kick">Bagian 2 dari 4 · 50 lajur × 15 detik · ±18 menit</span><h2>Tes Cepat Cermat</h2><p>Mengukur kecepatan, ketelitian, kestabilan, dan daya tahan kerja.</p></div></div>
+  stage.innerHTML=`<div class="tcard">${stepper(1)}<div class="idhead b2"><span class="idico">2</span><div><span class="kick">Bagian 2 dari 4 · 50 lajur × 15 detik · ±17 menit</span><h2>Tes Cepat Cermat</h2><p>Mengukur kecepatan, ketelitian, kestabilan, dan daya tahan kerja.</p></div></div>
    ${window._krPutus||S.kr.ulang?`<div class="ph-err">⚠ Bagian 2 sebelumnya terputus (halaman ditutup/di-refresh). Bagian ini dimulai ulang dari awal dan tercatat untuk asesor.</div>`:''}
    <div class="pet"><b>Cara mengerjakan:</b><ul>
    <li>Di layar muncul <b>dua angka</b>. Jumlahkan, lalu <b>ketik angka satuannya saja</b>. Contoh: <span class="kr-example">7 + 8 = 15 → ketik 5</span> <span class="kr-example">4 + 3 = 7 → ketik 7</span></li>
    <li>Jawab dengan <b>keypad di layar</b> atau tombol angka di keyboard. Jawaban tidak bisa dihapus, jadi kerjakan secepat <b>dan</b> seteliti mungkin.</li>
-   <li>Setiap <b>lajur 15 detik</b>. Saat waktu lajur habis, layar menjadi <b>hitam bertuliskan PINDAH</b> selama 2 detik, lalu otomatis masuk ke lajur berikutnya. Lanjutkan sebisanya, tidak harus habis.</li>
+   <li>Setiap <b>lajur 15 detik</b>. Saat waktu lajur habis, layar menjadi <b>hitam bertuliskan PINDAH</b> selama 1 detik, lalu otomatis masuk ke lajur berikutnya. Lanjutkan sebisanya, tidak harus habis.</li>
    <li>Ada <b>50 lajur</b>. Jangan berhenti, jangan me-refresh halaman sampai selesai.</li>
    <li><b>Latihan wajib</b> dikerjakan dulu (5 lajur) sebelum tes dimulai. Latihan boleh diulang <b>satu kali lagi</b> bila belum yakin, atau langsung mulai tes bila sudah yakin.</li></ul></div>
    ${(()=>{const n=S.kr.lat|0;
