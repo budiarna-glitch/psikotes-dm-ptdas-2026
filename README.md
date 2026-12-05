@@ -8,3 +8,5 @@ Satu tautan, 4 bagian (psikotes Zoom Sabtu 5 Des 2026):
 
 - Hasil dikunci dan dikirim otomatis ke Apps Script → Google Sheet (tab Psikotes). Kunci NV terenkripsi, hanya terbuka di Ruang Asesor.
 - Ruang Asesor: buka `#asesor` atau ketuk logo PT DAS.
+
+- Dasbor hasil gabungan Biodata + Psikotes (Tim Asesor): dashboard.html
