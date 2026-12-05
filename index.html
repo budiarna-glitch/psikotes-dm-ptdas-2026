@@ -697,6 +697,11 @@ table.kt{width:100%;border-collapse:collapse;font-size:14px}table.kt th,table.kt
 .krcard .kr-pad{grid-template-columns:repeat(5,1fr)!important;max-width:620px;margin-left:auto;margin-right:auto}
 .krcard .kr-key-nol{grid-column:auto!important}
 
+
+/* PINDAH: layar hitam penuh 2 detik, tulisan putih besar */
+#krPindah.kr-pindah{position:fixed!important;inset:0!important;z-index:99999!important;display:flex!important;align-items:center!important;justify-content:center!important;background:#000!important;color:#fff!important;opacity:1!important;pointer-events:auto!important;border-radius:0!important;margin:0!important;font:900 min(19vw,30vh)/1 var(--f-display),system-ui,sans-serif!important;letter-spacing:.06em!important;text-shadow:none!important}
+#krPindah.kr-pindah::after{display:none!important}
+#krPindah.kr-pindah[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -717,7 +722,6 @@ table.kt{width:100%;border-collapse:collapse;font-size:14px}table.kt th,table.kt
   </header>
 
   <section id="vForm"><div class="wrap tw">
-    <div class="openhint" id="openHint">📌 <b>Supaya jawaban tidak hilang:</b> kerjakan di <b>Chrome</b> (Android) atau <b>Safari</b> (iPhone). Jawaban tersimpan otomatis di browser itu; bila tertutup, buka lagi tautan yang sama di browser yang sama dan lanjutkan.</div>
     <div id="codeBanner" hidden></div>
     <div id="stage"></div>
   </div></section>
@@ -963,7 +967,7 @@ const KR_DETIK_PER_LAJUR=15;          /* waktu kerja yang tertulis di layar & di
 const KR_EKSTRA_AWAL=1;               /* +1 detik di awal lajur (durasi nyata dipertahankan) */
 const KR_EKSTRA_AKHIR=1;              /* +1 detik di akhir lajur (durasi nyata dipertahankan) */
 const KR_DURASI_LAJUR=KR_DETIK_PER_LAJUR+KR_EKSTRA_AWAL+KR_EKSTRA_AKHIR;   /* durasi nyata tiap lajur */
-const KR_PINDAH_MS=1000;              /* lama aba-aba PINDAH — layar & input DIBEKUKAN TOTAL selama ini,
+const KR_PINDAH_MS=2000;              /* lama aba-aba PINDAH — layar & input DIBEKUKAN TOTAL selama ini,
                                          dan jam lajur baru baru mulai berjalan sesudahnya */
 const KR_LAJUR_PENUH=50;              /* baku */
 const KR_MODE_LAJUR={normal:50,latihan10:10,latihan5:5};
@@ -1177,7 +1181,7 @@ const stage=$('#stage');
 let nvTimer=null;
 function go(v){tick();S.view=v;render();saveDraft();window.scrollTo({top:0,behavior:'smooth'})}
 function render(){clearInterval(nvTimer);({id:renderId,nvi:renderNvi,nv:renderNv,kri:renderKri,kr:renderKri,dci:renderDci,dc:renderDc,ppi:renderPpi,pp:renderPp})[S.view]();renderBanner();const h=$('#openHint');if(h)h.style.display=S.view==='id'?'':'none'}
-const STEPS=[['Tes Pola Gambar','30 menit'],['Tes Hitung Cepat','±15 menit'],['Gaya Perilaku','±10 menit'],['Preferensi Kerja','±15 menit']];
+const STEPS=[['Tes Pola Gambar','30 menit'],['Tes Cepat Cermat','±15 menit'],['Gaya Perilaku','±10 menit'],['Preferensi Kerja','±15 menit']];
 function stepper(cur){return `<div class="stepper">${STEPS.map((s,i)=>`<span class="stp${i<cur?' ok':i===cur?' cur':''}"><b>${i<cur?'✓':i+1}</b>${esc(s[0])}</span>`).join('')}</div>`}
 function renderId(){
   stage.innerHTML=`<div class="tcard"><div class="idhead"><span class="idico">✦</span><div><span class="kick">Psikotes Online · Seleksi Digital Marketing</span><h2>Data Identitas Peserta</h2><p>Lengkapi data berikut, lalu ikuti arahan pengawas Zoom.</p></div></div>
@@ -1187,7 +1191,7 @@ function renderId(){
    <label class="fld full"><span>Tanggal Tes</span><input class="in" type="text" readonly value="${esc(fmtTgl(S.a.tgl))}"></label></div>
    <div class="pet"><b>Petunjuk umum:</b><ul>
    <li>Psikotes terdiri dari <b>4 bagian</b> yang dikerjakan berurutan, total sekitar <b>75–85 menit</b>.</li>
-   <li><b>Bagian 1 · Tes Pola Gambar</b> (39 soal, <b>30 menit</b>) dan <b>Bagian 2 · Tes Hitung Cepat</b> (±15 menit) memakai waktu. Siapkan diri sebelum menekan Mulai.</li>
+   <li><b>Bagian 1 · Tes Pola Gambar</b> (39 soal, <b>30 menit</b>) dan <b>Bagian 2 · Tes Cepat Cermat</b> (±15 menit) memakai waktu. Siapkan diri sebelum menekan Mulai.</li>
    <li><b>Bagian 3 · Gaya Perilaku</b> dan <b>Bagian 4 · Preferensi Kerja</b> tidak memakai batas waktu dan tidak ada jawaban benar/salah. Jawab jujur dan spontan.</li>
    <li>Kerjakan <b>sendiri</b>, kamera Zoom menyala, tanpa membuka aplikasi lain. Pakai <b>laptop</b> bila ada (HP tetap bisa).</li>
    <li>Jawaban <b>tersimpan otomatis</b>. Jangan me-refresh halaman saat Bagian 2 berjalan; bila terputus, Bagian 2 diulang dari awal dan tercatat.</li>
@@ -1241,20 +1245,22 @@ function renderNv(){
 function pickNv(o){const i=S.q,prev=S.nv.r[i];if(prev===o)return;if(prev!=='-')S.m.chg=(S.m.chg||0)+1;S.nv.r=setAt(S.nv.r,i,o);saveDraft();renderNv();
   clearTimeout(window._adv);if(prev==='-'&&i<NV_N-1)window._adv=setTimeout(()=>{if(S.view==='nv'&&S.q===i){const nx=S.nv.r.indexOf('-',i+1);S.q=nx>-1?nx:i+1;renderNv();saveDraft()}},420)}
 
-/* ── Bagian 2 · Kraepelin / Tes Hitung Cepat ── */
+/* ── Bagian 2 · Kraepelin / Tes Cepat Cermat ── */
 let KR=null,krTimer=null,krFreeze=0;
 function renderKri(){
   S.view='kri';
-  stage.innerHTML=`<div class="tcard">${stepper(1)}<div class="idhead b2"><span class="idico">2</span><div><span class="kick">Bagian 2 dari 4 · 50 lajur × 15 detik · ±15 menit</span><h2>Tes Hitung Cepat</h2><p>Mengukur kecepatan, ketelitian, kestabilan, dan daya tahan kerja.</p></div></div>
+  stage.innerHTML=`<div class="tcard">${stepper(1)}<div class="idhead b2"><span class="idico">2</span><div><span class="kick">Bagian 2 dari 4 · 50 lajur × 15 detik · ±15 menit</span><h2>Tes Cepat Cermat</h2><p>Mengukur kecepatan, ketelitian, kestabilan, dan daya tahan kerja.</p></div></div>
    ${window._krPutus||S.kr.ulang?`<div class="ph-err">⚠ Bagian 2 sebelumnya terputus (halaman ditutup/di-refresh). Bagian ini dimulai ulang dari awal dan tercatat untuk asesor.</div>`:''}
    <div class="pet"><b>Cara mengerjakan:</b><ul>
    <li>Di layar muncul <b>dua angka</b>. Jumlahkan, lalu <b>ketik angka satuannya saja</b>. Contoh: <span class="kr-example">7 + 8 = 15 → ketik 5</span> <span class="kr-example">4 + 3 = 7 → ketik 7</span></li>
    <li>Jawab dengan <b>keypad di layar</b> atau tombol angka di keyboard. Jawaban tidak bisa dihapus, jadi kerjakan secepat <b>dan</b> seteliti mungkin.</li>
-   <li>Setiap <b>lajur 15 detik</b>. Saat waktu lajur habis muncul tanda <b>PINDAH</b> dan Anda otomatis pindah ke lajur baru. Lanjutkan sebisanya, tidak harus habis.</li>
-   <li>Ada <b>50 lajur</b>. Jangan berhenti, jangan me-refresh halaman sampai selesai.</li></ul></div>
-   <div class="navr"><button type="button" class="nbtn" id="bLat">${S.kr.lat?'Latihan lagi':'Latihan dulu (5 lajur)'}</button><button type="button" class="bigbtn sm" id="bKr" ${S.kr.lat?'':'disabled'}>Mulai Bagian 2 →</button></div>
-   ${S.kr.lat?'':'<p class="foot-note" style="margin:10px 0 0;text-align:right">Selesaikan latihan dulu untuk membuka tombol Mulai.</p>'}</div>`;
-  $('#bLat').onclick=()=>krStart(true);$('#bKr').onclick=()=>{if(S.kr.lat)krStart(false)}}
+   <li>Setiap <b>lajur 15 detik</b>. Saat waktu lajur habis, layar menjadi <b>hitam bertuliskan PINDAH</b> selama 2 detik, lalu otomatis masuk ke lajur berikutnya. Lanjutkan sebisanya, tidak harus habis.</li>
+   <li>Ada <b>50 lajur</b>. Jangan berhenti, jangan me-refresh halaman sampai selesai.</li>
+   <li><b>Latihan wajib</b> dikerjakan dulu (5 lajur) sebelum tes dimulai. Latihan boleh diulang <b>satu kali lagi</b> bila belum yakin, atau langsung mulai tes bila sudah yakin.</li></ul></div>
+   ${(()=>{const n=S.kr.lat|0;
+     if(n===0)return `<div class="navr" style="justify-content:flex-end"><button type="button" class="bigbtn sm" id="bLat">Mulai Latihan (5 lajur) →</button></div><p class="foot-note" style="margin:10px 0 0;text-align:right">Latihan wajib dikerjakan dulu sebelum Tes Cepat Cermat.</p>`;
+     return `<div class="navr">${n<2?'<button type="button" class="nbtn" id="bLat">Latihan sekali lagi (kesempatan terakhir)</button>':'<span></span>'}<button type="button" class="bigbtn sm" id="bKr">Mulai Tes Cepat Cermat →</button></div><p class="foot-note" style="margin:10px 0 0;text-align:right">${n<2?'Sudah yakin? Langsung tekan Mulai Tes Cepat Cermat.':'Kesempatan latihan sudah habis (2 kali). Silakan mulai tes.'}</p>`})()}</div>`;
+  const bl=$('#bLat'),bk=$('#bKr');if(bl)bl.onclick=()=>{if((S.kr.lat|0)<2)krStart(true)};if(bk)bk.onclick=()=>{if((S.kr.lat|0)>=1)krStart(false)}}
 function krStart(lat){
   const n=lat?LAT_N:KR_LAJUR_PENUH;const soal=lat?(function(){const r=krMakeRng(LAT_SEED),o=[];for(let i=0;i<n;i++){const c=[];for(let j=0;j<KR_ANGKA_PER_LAJUR;j++)c.push(1+Math.floor(r()*9));o.push(c)}return o})():krBuildSoal(n);
   KR={lat,n,soal,lajur:0,pos:0,ans:soal.map(()=>new Array(KR_ANGKA_PER_LAJUR-1).fill(null)),t0:Date.now(),tLajur:Date.now()};
@@ -1262,8 +1268,8 @@ function krStart(lat){
   stage.innerHTML=`<div class="tcard krcard">${lat?'<span class="kr-latihan-flag">LATIHAN · jawaban benar/salah ditampilkan</span>':''}
    <div class="kr-runbar"><span class="kr-lajur-chip" id="krChip"></span><div class="kr-tick-wrap"><div class="kr-tick" id="krTick"></div></div></div>
    <div class="kr-focus-host" id="krFocus"></div>
-   <div class="kr-pad" id="krPad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" class="kr-key${d===0?' kr-key-nol':''}" data-d="${d}" tabindex="-1">${d}</button>`).join('')}</div>
-   <div class="kr-pindah" id="krPindah" hidden>PINDAH</div></div>`;
+   <div class="kr-pad" id="krPad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button type="button" class="kr-key${d===0?' kr-key-nol':''}" data-d="${d}" tabindex="-1">${d}</button>`).join('')}</div></div>`;
+  {let pd=document.getElementById('krPindah');if(pd&&pd.parentNode!==document.body)pd.remove(),pd=null;if(!pd){pd=document.createElement('div');pd.id='krPindah';pd.className='kr-pindah';pd.textContent='PINDAH';document.body.appendChild(pd)}pd.hidden=true}
   const pad=$('#krPad');pad.onpointerdown=e=>{const b=e.target.closest('.kr-key');if(!b)return;if(e.pointerType==='mouse'&&e.button!==0)return;e.preventDefault();krInput(+b.dataset.d)};
   pad.onclick=e=>{if(e.detail===0){const b=e.target.closest('.kr-key');if(b)krInput(+b.dataset.d)}};
   krRender();clearInterval(krTimer);krTimer=setInterval(krTick,100)}
@@ -1290,9 +1296,9 @@ function krInput(d){if(!KR)return;if(Date.now()<krFreeze||Date.now()<KR.tLajur)r
 document.addEventListener('keydown',e=>{if(!KR||e.ctrlKey||e.altKey||e.metaKey)return;let d=null;
   if(e.key>='0'&&e.key<='9'&&e.key.length===1)d=+e.key;else if(e.code&&/^Numpad[0-9]$/.test(e.code))d=+e.code.slice(6);
   if(d===null)return;e.preventDefault();if(e.repeat)return;krInput(d)});
-function krFinish(){const R=KR;KR=null;clearInterval(krTimer);window.removeEventListener('beforeunload',krGuard);
+function krFinish(){const R=KR;KR=null;{const pd=$('#krPindah');if(pd)pd.hidden=true}clearInterval(krTimer);window.removeEventListener('beforeunload',krGuard);
   const B=[],Sx=[],L=[];R.soal.forEach((col,i)=>{let b=0,s=0;for(let p=0;p<col.length-1;p++){const v=R.ans[i][p];if(v===null)continue;if(v===krKunci(col,p))b++;else s++}B.push(b);Sx.push(s);L.push(0)});
-  if(R.lat){S.kr.lat=1;saveDraft();const tb=B.reduce((x,y)=>x+y,0),ts=Sx.reduce((x,y)=>x+y,0);toast('Latihan selesai: '+tb+' benar, '+ts+' salah. Siap? Tekan Mulai Bagian 2.');renderKri();return}
+  if(R.lat){S.kr.lat=Math.min(2,(S.kr.lat|0)+1);saveDraft();const tb=B.reduce((x,y)=>x+y,0),ts=Sx.reduce((x,y)=>x+y,0);toast('Latihan selesai: '+tb+' benar, '+ts+' salah.'+(S.kr.lat<2?' Boleh latihan sekali lagi, atau tekan Mulai Tes Cepat Cermat.':' Silakan tekan Mulai Tes Cepat Cermat.'));renderKri();return}
   S.kr=Object.assign(S.kr,{done:1,run:0,B,S:Sx,L,dur:Math.round((Date.now()-R.t0)/1000)});window._krPutus=0;saveDraft();toast('Bagian 2 selesai. Terima kasih!');go('dci')}
 
 /* ── Bagian 3 · DISC ── */
@@ -1531,7 +1537,7 @@ function renderDetail(R){const D=roomData().map(enrich);const e=D.find(x=>x.id==
     <div class="kgrid"><div><small>Jawaban benar</small><b>${s.nv.raw} / 39</b><span>salah ${s.nv.salah} · kosong ${s.nv.kosong}</span></div><div><small>Persentil</small><b>${s.nv.pct}</b><span>Grade ${s.nv.grade[0]} · ${esc(s.nv.grade[1])}</span></div><div><small>Skor standar</small><b>${s.nv.ss}</b><span>${esc(s.nv.cls)}</span></div><div><small>Waktu dipakai</small><b>${s.nv.mnt!=null?s.nv.mnt+' mnt':'—'}</b><span>${s.nv.exp?'waktu habis':'selesai sebelum waktu habis'}</span></div></div>
     <p>${s.nv.blok.map(b=>`${esc(b.label)}: <b>${b.n}/${b.tot}</b>`).join(' · ')}. ${s.nv.pct>=75?'Penalaran logis kuat: cepat menangkap pola dan aturan baru, modal baik untuk membaca data insight dan menyusun strategi.':s.nv.pct>=25?'Penalaran logis setara rata-rata orang dewasa: cukup untuk memahami pola dan prosedur kerja dengan contoh yang jelas.':'Penalaran logis di bawah rata-rata: butuh contoh konkret dan langkah kerja yang jelas; cek ulang di wawancara apakah dipengaruhi kondisi tes.'}</p>
     <p class="small-m">Norma pendekatan dewasa umum (rata-rata 26, SD 6,5) dari file Tes Inteligensi NV DAS. Pola jawaban: <span style="font-family:var(--f-mono)">${esc((e.nv&&e.nv.r)||'')}</span></p></section>
-   <section class="card sec"><h3><span class="num">2</span>Tes Hitung Cepat (Kraepelin)</h3>${kr?`
+   <section class="card sec"><h3><span class="num">2</span>Tes Cepat Cermat (Kraepelin)</h3>${kr?`
     <div class="kgrid"><div><small>Total benar</small><b>${kr.sk.total}</b><span>dari ${kr.sk.n} lajur</span></div><div><small>Profil kerja</small><b>${esc(kr.prof.n)}</b><span>${esc(kr.prof.d)}</span></div><div><small>Pola kurva</small><b>${esc(kr.pola.nama)}</b><span>awal ${fmt(kr.pola.awal,1)} · tengah ${fmt(kr.pola.tengah,1)} · akhir ${fmt(kr.pola.akhir,1)}</span></div><div><small>Norma</small><b>${esc(kr.norma.pend==='S1'?'Diploma/S1':'SMA')}</b><span>${esc(kr.norma.nama)}</span></div></div>
     ${krSVG(kr.B,kr.S)}<p>${esc(kr.pola.teks)}</p>
     <table class="kt"><thead><tr><th>Aspek</th><th>Hasil</th><th>Kategori</th><th>Artinya</th></tr></thead><tbody>${krTab.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td><span class="kat k${r[2]}">${esc(KAT_NAMA[r[2]])}</span></td><td>${esc(r[3][r[2]].t)}<br><small>${esc(r[3][r[2]].i)}</small></td></tr>`).join('')}</tbody></table>
