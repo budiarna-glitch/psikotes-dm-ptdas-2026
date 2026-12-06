@@ -754,11 +754,58 @@ table.heat td.lowc{color:var(--warn);font-weight:800}
 
 /* ── tambahan dasbor gabungan ── */
 .dash h3.grp{font:800 20px var(--f-display);margin:22px 0 10px;color:var(--brand-ink)}.dash h3.grp small{font:600 13px var(--f-body);color:var(--muted)}
-table.heat.rk td{font-size:13px}table.heat.rk td:nth-child(2),table.heat.rk th:nth-child(2){text-align:left}
+table.heat.rktab td{font-size:13px}table.heat.rktab td:nth-child(2),table.heat.rktab th:nth-child(2){text-align:left}
 .dash .stats{margin-bottom:16px}.dash .bar{grid-template-columns:190px minmax(0,1fr) 56px}
-@media (max-width:900px){.dash .bar{grid-template-columns:120px minmax(0,1fr) 50px}}table.heat.rk tr.top td:first-child{color:var(--brand)}table.heat.rk tr.gug td{opacity:.62}
-table.heat.rk td .fl{margin:1px 2px;white-space:nowrap}
+@media (max-width:900px){.dash .bar{grid-template-columns:120px minmax(0,1fr) 50px}}table.heat.rktab tr.top td:first-child{color:var(--brand)}table.heat.rktab tr.gug td{opacity:.62}
+table.heat.rktab td .fl{margin:1px 2px;white-space:nowrap}
 .tab[disabled]{pointer-events:none}
+/* ── v2: tabel & tombol per tes ── */
+.testbar,.subbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 18px}
+.subbar{margin:12px 0 16px}
+.testbar>b{font:700 14px var(--f-body);margin-right:2px;color:var(--brand-ink)}
+.tbtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:700 14px var(--f-body);cursor:pointer;color:var(--brand-ink);transition:.15s}
+.tbtn:hover{border-color:var(--brand)}.tbtn.on{background:linear-gradient(90deg,#1E4D22,#2E6B33);color:#fff;border-color:transparent}
+.tbtn[disabled]{opacity:.4;cursor:not-allowed}
+table.heat.rktab,table.heat.stab{border-collapse:separate;border-spacing:0 3px;font-size:13.5px;width:100%}
+table.heat.rktab th,table.heat.stab th{font:700 12.5px/1.25 var(--f-body);text-transform:none;letter-spacing:0;color:var(--brand-ink);white-space:normal;vertical-align:bottom;padding:8px 6px;text-align:center;min-width:54px;background:#fff;border-bottom:2px solid var(--line)}
+table.heat.rktab th.l,table.heat.stab th.l,table.heat td.l{text-align:left}
+table.heat tr.grp th{font:800 11.5px var(--f-body);text-transform:uppercase;letter-spacing:.06em;padding:6px;border-bottom:0;border-radius:10px 10px 0 0}
+table.heat th.g-bio{background:#E7F1E3}table.heat th.g-psi{background:#FBF0DB}
+table.heat.rktab td,table.heat.stab td{padding:7px 6px;font-size:13.5px;border-radius:0;white-space:nowrap}
+table.heat td.hc{font:600 13px var(--f-mono);min-width:44px;border-radius:6px}
+table.heat td.hc small{font:500 11px var(--f-body);opacity:.85}
+table.heat th.c-no,table.heat td.c-no{width:44px;min-width:44px;text-align:center;color:var(--muted)}
+table.heat tr.top td.c-no{color:var(--brand)}
+table.heat td.nm,table.heat tr:not(.grp) th:nth-child(2){position:sticky;left:0;z-index:1;background:#fff;text-align:left;min-width:180px;max-width:240px;white-space:normal}
+table.heat td.nm .lnk{font-weight:700;text-align:left}
+table.heat tbody tr:nth-child(even) td:not(.hc){background:#F7FAF5}
+table.heat tbody tr:hover td:not(.hc){background:#EEF5EA}
+table.heat tbody tr.gug td{opacity:.62}
+table.heat td.st{white-space:normal;min-width:150px}table.heat td.st .fl{margin:1px 2px}
+table.heat td.wr{white-space:normal;min-width:180px}
+table.heat td .sm,table.heat td.sm{font-size:12.5px}
+table.heat td .mut,.mut{color:var(--muted)}
+table.heat td .bad{color:#B3121F;font-size:12px}
+table.heat td a.lk{color:var(--brand);font-weight:700;text-decoration:none;white-space:nowrap}
+table.heat td.pt-tinggi{color:#1F7A3A;font-weight:700}table.heat td.pt-rendah{color:#B3121F;font-weight:700}
+table.heat th[data-sk]{cursor:pointer;user-select:none}table.heat th[data-sk]:hover{color:var(--brand);text-decoration:underline}
+table.heat th.on{color:var(--brand)}table.heat th .sa{font-style:normal;font-size:10px;margin-left:3px}
+table.heat th.ppc,table.heat td.ppc{min-width:30px}
+table.heat th.pgh{font-size:10.5px;letter-spacing:.03em}
+#view>.card:not(.sec):not(.empty),.detbody>.card:not(.sec){padding:18px 22px}.thead-c{border-left:5px solid var(--brand)}.thead-c h3{margin-top:0}
+.anrows{display:grid;gap:12px}.anr h4{margin:0 0 4px;font:700 15px var(--f-body);color:var(--brand-ink)}.anr p{margin:0;line-height:1.65}
+.verdict{border:2px solid;border-radius:16px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;background:#fff}
+.verdict small{width:100%;font:700 12px var(--f-body);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.verdict b{font:800 18px var(--f-display)}.verdict span{color:var(--muted);font-size:14px}
+.needg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}.needg>div{background:#F7FAF5;border:1px solid var(--line);border-radius:12px;padding:8px 10px}.needg small{display:block;color:var(--muted);font-size:12px}.needg b{font-size:14px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tcb{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer;font:inherit;color:inherit;transition:.15s}
+.tcb:hover{border-color:var(--brand);box-shadow:var(--shadow)}.tcb b{font-size:15px}.tcb span{color:var(--muted);font-size:13px}.tcb[disabled]{opacity:.45;cursor:not-allowed}
+.pdict{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px;font-size:13.5px}.pdict small{display:block;color:var(--muted);font-size:11.5px}
+.detbody>.card,.detbody>section,.detbody>.probe,.detbody>.hl{margin-bottom:14px}
+@media (max-width:700px){.tbtn{padding:7px 11px;font-size:13px}table.heat td.nm,table.heat tr:not(.grp) th:nth-child(2){min-width:130px}}
+@media print{.testbar,.subbar{display:none}}
+@media (max-width:700px){.dash table.kt{display:block;overflow-x:auto;max-width:100%}}
+
 .tbl-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}#dash,#view{min-width:0;max-width:100%}.dash .card{min-width:0}
 @media (max-width:640px){.dash .stats{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-top .row{flex-wrap:wrap}}
 #vRoom{display:block}
@@ -879,7 +926,7 @@ const LEVELS=[
    {id:'sm_lain',label:'Akun lain (Facebook, X, Threads, Behance, dll.)',type:'text',asp:'ID'}
   ]},
  {key:'studi',title:'Pendidikan & Pelatihan',short:'Riwayat belajar',mnt:4,badge:'Si Pembelajar',
-  intro:'Posisi ini ditujukan untuk lulusan sarjana. Isi sesuai ijazah terakhir.',
+  intro:'Posisi ini ditujukan untuk lulusan D3/S1 atau sederajat. Isi sesuai ijazah terakhir.',
   fields:[
    {id:'jenjang',label:'Pendidikan terakhir',type:'chips',opts:['S1','D4','D3','S2','SMA/SMK'],req:1,full:1,asp:'PD'},
    {id:'jurusan',label:'Jurusan / program studi',type:'text',req:1,asp:'PD',ph:'mis. Ilmu Komunikasi'},
@@ -984,14 +1031,13 @@ function selfRate(a){const v=a.rate||{};const xs=RATE.map(r=>v[r.id]).filter(x=>
 function komit(a){const k=kesediaan(a),j=kejujuran(a);let n=100-k.gugur.length*30-k.cat.length*8-(j.flag?10:0);
   n-=(2-(scOf(a,'setelah')??2))*12;n-=(2-(scOf(a,'kegiatan_lain')??2))*8;
   n=Math.max(0,Math.min(100,n));return {n,lv:k.gugur.length?'Tidak memenuhi':n>=80?'Kuat':n>=60?'Cukup':'Lemah'}}
-function syarat(a){const L=[];if(a.jenjang&&!['S1','D4','S2'].includes(a.jenjang))L.push('Pendidikan '+a.jenjang+' (posisi ini untuk sarjana)');
+function syarat(a){const L=[];if(a.jenjang&&/SMA|SMK/.test(a.jenjang))L.push('Pendidikan '+a.jenjang+' (posisi ini untuk lulusan D3/S1)');
   
   if(a.kegiatan_lain==='Ada, terikat jadwal tetap')L.push('Kegiatan lain terikat jadwal: '+(a.kegiatan_detail||'—'));
   if(a.setelah==='Mungkin mencari peluang lain di tengah jalan')L.push('Berpotensi tidak menuntaskan magang');return L}
 function gate(a){const k=kesediaan(a),s=syarat(a),j=kejujuran(a),d=dmScore(a),sr=selfRate(a);
   const items=[
    {k:'G1',n:'Menolak ketentuan wajib',on:k.gugur.length>0,ev:k.gugur.length?k.gugur.map(r=>r.t).join(' · '):'Bersedia pada semua ketentuan wajib',gugur:1},
-   {k:'G2',n:'Bukan lulusan sarjana',on:!!a.jenjang&&!['S1','D4','S2'].includes(a.jenjang),ev:'Pendidikan: '+(a.jenjang||'—'),gugur:1},
    {k:'C1',n:'Keinginan tampil baik',on:j.flag,ev:j.lie+'/5 pernyataan terlalu sempurna diakui (batas 3). Baca laporan diri dengan hati-hati.'},
    {k:'C2',n:'Klaim kemampuan melebihi bukti',on:sr>=2.75&&d.n<50,ev:'Penilaian diri rata-rata '+RATE_COLS[Math.round(sr)]+' tetapi skor kompetensi '+d.n+'/100'},
    {k:'C3',n:'Portofolio tanpa link yang bisa dibuka',on:!isURL(a.link_porto)||(!isURL(a.link_foto)&&!isURL(a.link_video)),ev:'Link portofolio/foto/video tidak berformat https://'}];
@@ -1047,7 +1093,7 @@ function renderDetail(R){const D=roomData();const e=D.find(x=>x.id===roomSel);if
     ${okFoto(a.foto)?`<div class="meta noprint" style="margin-top:6px"><button type="button" class="linkbtn" id="bFoto">Unduh foto</button></div>`:''}</div><div class="mixbig"><b>${N.n}</b><small>Nilai biodata</small></div></div>
    <section class="card sec anl"><h3><span class="num">R</span>Ringkasan untuk Direksi</h3><p class="narasi">${esc(narasi(a))}</p>
     <div class="kgrid"><div><small>Portofolio & pengalaman</small><b>${N.p.n}/100</b><span>${esc(N.p.lv)}</span></div><div><small>Kompetensi digital marketing</small><b>${N.d.n}/100</b><span>${N.d.ok} dari ${N.d.tot} benar · ${esc(N.d.lv)}</span></div><div><small>Produksi foto & video</small><b>${N.pr.n}/100</b><span>${N.pr.vid} aplikasi video · ${N.pr.fot} aplikasi foto</span></div><div><small>Kesediaan & komitmen</small><b>${N.k.n}/100</b><span>${esc(N.k.lv)}</span></div></div>
-    <p class="small-m">Nilai biodata = 40% portofolio + 35% kompetensi DM + 15% produksi + 10% komitmen. Menolak ketentuan wajib atau bukan sarjana = tidak memenuhi syarat, apa pun nilainya.</p></section>
+    <p class="small-m">Nilai biodata = 40% portofolio + 35% kompetensi DM + 15% produksi + 10% komitmen. Menolak ketentuan wajib = tidak memenuhi syarat, apa pun nilainya. Lulusan D3 dan S1 diperlakukan sama.</p></section>
    <div class="probe"><h3>Bahan pendalaman untuk wawancara</h3><ul>${probes(a).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
    <div class="hl"><div class="card"><h3>Syarat & verifikasi</h3>${g.items.map(i=>`<div class="gi"><span class="d ${i.on?'on':''}"></span><div><b>${i.k} · ${esc(i.n)}</b><small>${esc(i.ev)}</small></div><span class="pill-s"${i.on?` style="background:${i.gugur?'#B3121F':'var(--warn)'};color:#fff;border-color:transparent"`:''}>${i.on?(i.gugur?'Gugur':'Cek'):'Aman'}</span></div>`).join('')}
      <h4 style="margin:14px 0 6px">Kesediaan pada ketentuan</h4><ul style="margin:0;padding-left:18px">${SEDIA.map(r=>{const v=(a.sedia||{})[r.id];return `<li>${esc(r.t)}${r.wajib?' <small>(wajib)</small>':''}: <b style="color:${v===1?'#B3121F':'#1F7A3A'}">${v==null?'—':SEDIA_COLS[v]}</b></li>`}).join('')}</ul></div>
@@ -1448,7 +1494,7 @@ function exportCSV(){const D=roomData().map(enrich);if(!D.length){toast('Belum a
   const head=['Nama','WA','Pendidikan','Tanggal','Nilai gabungan','NV benar','NV persentil','NV kelas','NV waktu habis','Kraepelin profil','Kraepelin indeks','Panker','Tianker','Janker R','Janker AD','Hanker','Kategori Panker','Kategori Tianker','Kategori Hanker','Pola kurva','Kraepelin diulang','DISC utama','DISC profil','DISC D','DISC I','DISC S','DISC C','Potensi stres','PAPI fit DM','Patuh aturan',...PD.map(d=>'PAPI '+d.c),'Menit','Keluar halaman','Catatan'];
   const rows=D.map(e=>{const s=e.s,k=s.kr,p=proses(e);return [e.a.nama,e.a.wa,e.a.pend,e.a.tgl,s.mix,s.nv.raw,s.nv.pct,s.nv.cls,s.nv.exp?'Ya':'',k?k.prof.n:'',k?fmt(k.idx,2):'',k?fmt(k.sk.panker,2):'',k?k.sk.tianker:'',k?k.sk.jankerR:'',k?fmt(k.sk.jankerAD,2):'',k?k.sk.hanker:'',k?KAT_NAMA[k.kat.panker]:'',k?KAT_NAMA[k.kat.tianker]:'',k?KAT_NAMA[k.kat.hanker]:'',k?k.pola.nama:'',k?k.ulang:'',s.dc.pu,s.dc.trait.profile,s.dc.g3.D,s.dc.g3.I,s.dc.g3.S,s.dc.g3.C,s.dc.stress.potensi,s.fit,s.pt.lv,...PD.map(d=>s.pp.s[d.c]),p.mnt,p.blur,flags(e).map(f=>f[1]).join(' | ')]});
   const csv='﻿'+[head,...rows].map(r=>r.map(qv).join(';')).join('\r\n');try{downloadURL(new Blob([csv],{type:'text/csv;charset=utf-8'}),'Hasil_Psikotes_DM_PTDAS_2026.csv');toast('CSV diunduh')}catch(err){toast('Unduhan diblokir.')}}
-return {decode:decodeCode,unlock,score,proses,flags,narasi,probes,PD,detail(el,e){__D=[e];roomSel=e.id;roomView='detail';renderDetail(el)},csv(L){__D=L;exportCSV()}};
+return {decode:decodeCode,unlock,score,proses,flags,narasi,probes,PD,PGRP,KAT_NAMA,getTypeName,getTypeShortDesc,buildKarakteristikUmum,dmFit,band,bandTxt,NV_N,detail(el,e){__D=[e];roomSel=e.id;roomView='detail';renderDetail(el)},csv(L){__D=L;exportCSV()}};
 })();
 /* ══════════ DASBOR GABUNGAN · BIODATA + PSIKOTES DM PT DAS 2026 ══════════ */
 const TOTAL=38, SHORT=8;
@@ -1533,19 +1579,21 @@ const dmKey=q=>q.opts[q.sc.indexOf(1)];
 
 /* ── render ── */
 const R=()=>$('#dash');
+const TESTS=[['t_bio','Biodata','📋'],['t_porto','Portofolio','🎨'],['t_nv','NV · Penalaran','🧩'],['t_kr','Kraepelin','⚡'],['t_disc','DISC','🧭'],['t_papi','PAPI Kostick','🗂️']];
 function render(){if(!AUTH){renderGate();return}
   const vis=V(),nb=vis.filter(x=>x.bio).length,np=vis.filter(x=>x.psi).length;
   R().innerHTML=`<div class="dash-top noprint"><div><h2>Dasbor Hasil Seleksi · Digital Marketing PT DAS 2026</h2><p>${nb} biodata · ${np} psikotes dari ${TOTAL} peserta · ${vis.filter(x=>x.full).length} lengkap keduanya${ST.at?' · ditarik '+esc(fmtTime(ST.at)):''}</p></div>
-   <div class="row"><button class="btn btn-p btn-sm" id="bSync" type="button">🔄 Tarik data terbaru</button><button class="btn btn-s btn-sm" id="bCsv" type="button">Unduh CSV gabungan</button><button class="btn btn-s btn-sm" id="bPrint" type="button">🖨 Cetak tab ini</button></div></div>
-   <div class="tabs noprint">${[['peringkat','Peringkat'],['kelompok','Kelompok'],['individu','Individu'],['kualitas','Kualitas data'],['metode','Metode & tafsir']].map(([k,t])=>`<button type="button" class="tab ${TAB===k?'on':''}" data-tab="${k}">${t}</button>`).join('')}</div>
+   <div class="row"><button class="btn btn-p btn-sm" id="bSync" type="button">🔄 Tarik data terbaru</button><button class="btn btn-s btn-sm" id="bCsv" type="button">Unduh CSV gabungan</button><button class="btn btn-s btn-sm" id="bPrint" type="button">Cetak halaman</button></div></div>
+   <div class="tabs noprint">${[['peringkat','Peringkat'],['individu','Individu'],['kualitas','Kualitas data'],['metode','Metode & tafsir']].map(([k,t])=>`<button type="button" class="tab ${TAB===k?'on':''}" data-tab="${k}">${t}</button>`).join('')}</div>
+   <div class="testbar noprint"><b>Hasil per tes:</b>${TESTS.map(([k,t,i])=>`<button type="button" class="tbtn ${TAB===k?'on':''}" data-tab="${k}">${i} ${t}</button>`).join('')}</div>
    <div id="view"></div>`;
   $('#bSync').onclick=()=>sync(true);$('#bCsv').onclick=exportCSV;$('#bPrint').onclick=()=>window.print();
   R().querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;SEL=null;SUB='gab';render();window.scrollTo(0,0)});
   if(!P.length){$('#view').innerHTML=`<div class="card empty"><b>Belum ada data terbaca</b><span>Tekan “Tarik data terbaru”. Bila tetap kosong, periksa koneksi internet.</span></div>`;return}
-  ({peringkat:vPeringkat,kelompok:vKelompok,individu:vIndividu,kualitas:vKualitas,metode:vMetode})[TAB]()}
-function bindOpen(el){el.querySelectorAll('[data-open]').forEach(b=>{b.onclick=()=>{SEL=b.dataset.open;SUB=b.dataset.sub||'gab';TAB='individu';render();window.scrollTo(0,0)};if(b.getAttribute('role')==='button')b.onkeydown=ev=>{if(ev.key==='Enter')b.click()}})}
+  ({peringkat:vPeringkat,individu:vIndividu,kualitas:vKualitas,metode:vMetode,t_bio:vTBio,t_porto:vTPorto,t_nv:vTNv,t_kr:vTKr,t_disc:vTDisc,t_papi:vTPapi}[TAB]||vPeringkat)()}
+function bindOpen(el){el.querySelectorAll('[data-open]').forEach(b=>{b.onclick=()=>{SEL=b.dataset.open;SUB=b.dataset.sub||'gab';TAB='individu';render();window.scrollTo(0,0)};if(b.getAttribute('role')==='button')b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}})}
 
-function renderGate(){R().innerHTML=`<form class="card gate" id="gate"><h2 style="font-size:24px">Dasbor Hasil Seleksi</h2><p style="margin:0;color:var(--muted)">Khusus Tim Asesor & Direksi PT DAS. Masukkan kata sandi tim untuk membuka hasil Biodata & Portofolio dan Psikotes peserta Digital Marketing.</p><label class="f"><span class="lbl">Kata sandi</span><input class="in" type="password" id="pw" autocomplete="off"></label><button class="btn btn-p" type="submit">Buka dasbor</button><p class="small-m" style="margin:0">Data ditarik langsung dari Google Sheet penerima kode, lalu dibuka di perangkat ini saja.</p></form>`;
+function renderGate(){R().innerHTML=`<form class="card gate" id="gate"><h2 style="font-size:24px">Dasbor Hasil Seleksi</h2><p style="margin:0;color:var(--muted)">Khusus Tim Asesor & Direksi PT DAS. Masukkan kata sandi tim untuk membuka hasil Biodata & Portofolio dan Psikotes peserta Digital Marketing.</p><label class="lbl" for="pw" style="margin-top:6px">Kata sandi</label><input class="in" id="pw" type="password" autocomplete="current-password" required><button class="btn btn-p" type="submit" style="margin-top:6px">Buka dasbor</button><p class="small-m" style="margin:0">Data ditarik langsung dari Google Sheet penerima kode, lalu dibuka di perangkat ini saja.</p></form>`;
   $('#gate').addEventListener('submit',async e=>{e.preventDefault();const b=$('#gate button');b.disabled=true;b.textContent='Membuka…';
     try{TOK=await unlockAll($('#pw').value.trim());AUTH=true;build();render();sync(false)}catch(err){toast('Kata sandi salah');$('#pw').value='';b.disabled=false;b.textContent='Buka dasbor'}});
   setTimeout(()=>$('#pw')&&$('#pw').focus(),60)}
@@ -1554,13 +1602,13 @@ function kpis(){const vis=V(),full=vis.filter(x=>x.full),ok=full.filter(x=>!x.gu
   return `<div class="stats"><div class="stat"><b>${vis.filter(x=>x.bio).length}<small style="display:inline;font-size:15px"> / ${TOTAL}</small></b><small>Biodata masuk</small></div>
    <div class="stat"><b>${vis.filter(x=>x.psi).length}<small style="display:inline;font-size:15px"> / ${TOTAL}</small></b><small>Psikotes masuk</small></div>
    <div class="stat"><b>${full.length}</b><small>Lengkap keduanya</small></div>
-   <div class="stat"><b>${vis.filter(x=>x.gugur).length}</b><small>Tidak memenuhi syarat</small></div>
    <div class="stat"><b>${ok.length?Math.round(mean(ok.map(x=>x.F))):'—'}</b><small>Rata-rata nilai akhir</small></div>
-   <div class="stat"><b>${vis.filter(x=>x.st==='K').length}</b><small>Perlu verifikasi</small></div></div>`}
+   <div class="stat"><b>${vis.filter(x=>x.st==='K').length}</b><small>Perlu verifikasi</small></div>
+   <div class="stat"><b>${vis.filter(x=>x.gugur).length}</b><small>Tidak memenuhi syarat</small></div></div>`}
 function groupNarr(){const vis=V(),full=vis.filter(x=>x.full&&!x.gugur).sort((a,b)=>b.F-a.F),bio=vis.filter(x=>x.bio),psi=vis.filter(x=>x.psi);if(!vis.length)return '';
-  let t=`Sudah masuk <b>${bio.length} biodata</b> dan <b>${psi.length} psikotes</b>; <b>${vis.filter(x=>x.full).length} peserta</b> lengkap mengerjakan keduanya. `;
+  let t=`Sudah masuk <b>${bio.length} biodata</b> dan <b>${psi.length} psikotes</b>; <b>${vis.filter(x=>x.full).length} peserta</b> lengkap mengerjakan keduanya. Lulusan D3 dan S1 diperlakukan sama. `;
   if(bio.length){const d=mean(bio.map(x=>x.N.d.n)),p=mean(bio.map(x=>x.N.p.n));t+=`Rata-rata portofolio ${Math.round(p)}/100 dan kompetensi digital marketing ${Math.round(d)}/100. `;
-    const gg=bio.filter(x=>x.gugur).length;if(gg)t+=`${gg} peserta tidak memenuhi syarat (menolak ketentuan wajib atau bukan sarjana). `}
+    const gg=bio.filter(x=>x.gugur).length;if(gg)t+=`${gg} peserta tidak memenuhi syarat karena menolak ketentuan wajib. `}
   if(psi.length){const nv=mean(psi.map(x=>x.s.nv.pct)),pt=psi.filter(x=>x.s.pt.lv==='Tinggi').length;t+=`Penalaran (NV) rata-rata di persentil ${Math.round(nv)}; ${pt} dari ${psi.length} peserta psikotes tergolong patuh aturan tinggi. `}
   if(full.length)t+=`Saat ini urutan teratas: <b>${esc(lst(full.slice(0,3).map(x=>x.nama)))}</b>. `;
   const inc=vis.filter(x=>!x.full).length;if(inc)t+=`${inc} peserta baru mengerjakan satu tes, jadi belum masuk peringkat.`;
@@ -1568,39 +1616,185 @@ function groupNarr(){const vis=V(),full=vis.filter(x=>x.full&&!x.gugur).sort((a,
 function wChips(){return `<div class="filters noprint" style="margin:0 0 12px"><b style="font-size:14px">Bobot nilai akhir:</b>${[[50,'Biodata 50 · Psikotes 50'],[60,'Biodata 60 · Psikotes 40'],[40,'Biodata 40 · Psikotes 60']].map(([w,t])=>`<button type="button" class="chip ${ST.w===w?'on':''}" data-w="${w}">${t}</button>`).join('')}</div>`}
 function bindW(V){V.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ST.w=+b.dataset.w;save();build();render()})}
 
+/* ── sel tabel ── */
+const cHeat=(v,cv,txt)=>`<td class="hc" style="background:${HC(cv)};color:${HT(cv)}">${v==null?'—':(txt!=null?txt:v)}</td>`;
+const cTxt=(h,cl)=>`<td class="${cl||''}">${h==null||h===''?'<span class="mut">—</span>':h}</td>`;
+const cName=(x,sub)=>`<td class="nm"><button type="button" class="lnk" data-open="${esc(x.id)}"${sub?` data-sub="${sub}"`:''}>${esc(x.nama)}</button>${x.nameDiff?' <small title="Nama di psikotes berbeda">⚑</small>':''}</td>`;
+const isURL=u=>/^https?:\/\/\S+\.\S+/.test(String(u||'').trim());
+const linkCell=u=>isURL(u)?`<a class="lk" href="${esc(String(u).trim())}" target="_blank" rel="noopener" title="${esc(u)}">Buka ↗</a>`:(u?'<span class="bad" title="'+esc(u)+'">✗ bukan link</span>':'<span class="mut">—</span>');
+const medal=i=>i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+
+/* tabel yang bisa diurutkan: klik judul kolom */
+let TS={};
+function stable(id,cols,list,main,opt){opt=opt||{};const st=TS[id]||(TS[id]={k:main,d:opt.asc?1:-1});
+  const col=cols.find(c=>c.k===st.k&&c.s)||cols.find(c=>c.k===main);
+  const mc=cols.find(c=>c.k===main);const byMain=list.filter(x=>mc.s(x)!=null).sort((a,b)=>cmp(mc.s(b),mc.s(a)));const rk=new Map(byMain.map((x,i)=>[x,i]));
+  const rows=list.slice().sort((a,b)=>{const va=col.s(a),vb=col.s(b);if(va==null&&vb==null)return a.nama.localeCompare(b.nama);if(va==null)return 1;if(vb==null)return -1;return cmp(va,vb)*st.d||a.nama.localeCompare(b.nama)});
+  return `<div class="tbl-wrap"><table class="heat stab"><thead>${opt.grp||''}<tr><th class="c-no" title="Urutan menurut ${esc(mc.t||mc.l)}">#</th>${cols.map(c=>`<th${c.s?` data-sk="${id}|${c.k}"`:''} title="${esc(c.t||c.l)}${c.s?' · klik untuk mengurutkan':''}" class="${c.k===st.k?'on ':''}${c.cl||''}">${c.l}${c.k===st.k?`<i class="sa">${st.d<0?'▼':'▲'}</i>`:''}</th>`).join('')}</tr></thead>
+   <tbody>${rows.map((x,j)=>{const i=opt.norank?null:rk.has(x)?rk.get(x):null;return `<tr class="${i!=null&&i<3?'top':''}"><td class="c-no">${opt.norank?j+1:i==null?'–':`<b>${i+1}</b>${medal(i)}`}</td>${cols.map(c=>c.h(x)).join('')}</tr>`}).join('')}</tbody></table></div>`}
+function cmp(a,b){return typeof a==='string'||typeof b==='string'?String(a).localeCompare(String(b)):a-b}
+function bindSort(el){el.querySelectorAll('[data-sk]').forEach(th=>th.onclick=()=>{const [id,k]=th.dataset.sk.split('|');const st=TS[id]||{};if(st.k===k)st.d=-st.d;else{st.k=k;st.d=k==='nama'?1:-1}TS[id]=st;render()})}
+const sortHint='<p class="small-m noprint" style="margin:6px 0 0">Klik judul kolom untuk mengurutkan. Klik nama untuk melihat detail tes peserta itu. 🥇🥈🥉 = tiga tertinggi di tes ini.</p>';
+
+/* ── peringkat gabungan ── */
 function vPeringkat(){const Vw=$('#view');const list=ranked(V());
-  const cell=v=>`<td class="hc" style="background:${HC(v)};color:${HT(v)}">${v==null?'—':v}</td>`;
+  const cell=(v)=>cHeat(v,v);
   Vw.innerHTML=kpis()+`<div class="card"><h3>Ringkasan</h3><p class="narasi" style="margin:0">${groupNarr()}</p></div>`+wChips()+`
-  <div class="card sec"><h3>Peringkat gabungan</h3><p class="small-m" style="margin-top:-4px">Nilai akhir = ${ST.w}% nilai biodata + ${100-ST.w}% nilai psikotes. Hanya peserta yang lengkap dan memenuhi syarat yang diberi nomor urut; ${SHORT} besar diberi tanda ★. Hijau makin pekat = makin tinggi; jingga = di bawah 60. Klik nama untuk membuka profil.</p>
-   <div class="tbl-wrap"><table class="heat rk"><thead><tr><th>#</th><th>Peserta</th><th>Pend.</th><th title="Nilai akhir">Akhir</th><th title="Nilai biodata">Biodata</th><th title="Portofolio & pengalaman">Porto</th><th title="Kompetensi digital marketing">DM</th><th title="Produksi foto & video">Produksi</th><th title="Komitmen">Komit</th><th title="Nilai psikotes gabungan">Psikotes</th><th title="Persentil Tes Pola Gambar">NV</th><th>Kraepelin</th><th>DISC</th><th>Patuh</th><th>Status</th></tr></thead><tbody>
-   ${list.map(x=>`<tr class="${x.short?'top':''}${x.gugur?' gug':''}"><td><b>${x.rank?(x.short?'★':'')+x.rank:'–'}</b></td><td><button type="button" class="lnk" data-open="${esc(x.id)}">${esc(x.nama)}</button>${x.nameDiff?' <small title="Nama di psikotes berbeda">⚑</small>':''}</td><td><small>${esc(x.pend)}</small></td>
-    ${cell(x.F)}${cell(x.B)}${cell(x.N?x.N.p.n:null)}${cell(x.N?x.N.d.n:null)}${cell(x.N?x.N.pr.n:null)}${cell(x.N?x.N.k.n:null)}${cell(x.Ps)}${cell(x.s?x.s.nv.pct:null)}
-    <td><small>${x.s&&x.s.kr?esc(x.s.kr.prof.n):'—'}</small></td><td><small>${x.s?esc(x.s.dc.pu):'—'}</small></td><td><small>${x.s?esc(x.s.pt.lv):'—'}</small></td><td>${stChip(x)}</td></tr>`).join('')}</tbody></table></div></div>`;
+  <div class="card sec"><h3>Peringkat gabungan</h3><p class="small-m" style="margin-top:-4px">Nilai akhir = ${ST.w}% nilai biodata + ${100-ST.w}% nilai psikotes. Nomor urut hanya untuk peserta yang lengkap dua tes dan memenuhi syarat; ${SHORT} besar diberi tanda ★. Semua nilai 0–100: hijau makin pekat = makin tinggi, jingga = di bawah 60.</p>
+   <div class="tbl-wrap"><table class="heat rktab"><thead>
+    <tr class="grp"><th colspan="3"></th><th class="g-bio" colspan="5">Biodata & Portofolio</th><th class="g-psi" colspan="5">Psikotes</th><th></th></tr>
+    <tr><th class="c-no">#</th><th class="l">Nama peserta</th><th title="Nilai akhir gabungan">Nilai akhir</th>
+     <th class="g-bio" title="Nilai biodata (0–100)">Nilai</th><th class="g-bio" title="Portofolio & pengalaman">Porto&shy;folio</th><th class="g-bio" title="Kompetensi digital marketing">Kompe&shy;tensi DM</th><th class="g-bio" title="Produksi foto & video">Produksi</th><th class="g-bio" title="Kesediaan & komitmen">Komit&shy;men</th>
+     <th class="g-psi" title="Nilai psikotes (0–100)">Nilai</th><th class="g-psi" title="Persentil Tes Pola Gambar (penalaran)">NV (persentil)</th><th class="g-psi" title="Profil Tes Cepat Cermat">Cara kerja</th><th class="g-psi" title="Gaya perilaku utama">DISC</th><th class="g-psi" title="Kepatuhan pada aturan & arahan (PAPI)">Patuh aturan</th>
+     <th class="l">Status</th></tr></thead><tbody>
+   ${list.map(x=>`<tr class="${x.short?'top':''}${x.gugur?' gug':''}"><td class="c-no"><b>${x.rank?(x.short?'★':'')+x.rank:'–'}</b></td>${cName(x)}
+    ${cHeat(x.F,x.F,x.F!=null?`<b>${x.F}</b>`:null)}${cell(x.B)}${cell(x.N?x.N.p.n:null)}${cell(x.N?x.N.d.n:null)}${cell(x.N?x.N.pr.n:null)}${cell(x.N?x.N.k.n:null)}${cell(x.Ps)}${cHeat(x.s?x.s.nv.pct:null,x.s?35+x.s.nv.pct*.6:null)}
+    ${cTxt(x.s&&x.s.kr?esc(x.s.kr.prof.n):'','sm')}${cTxt(x.s?'<b>'+esc(x.s.dc.pu)+'</b>':'')}${cTxt(x.s?esc(x.s.pt.lv):'',x.s?'pt-'+x.s.pt.lv.toLowerCase():'')}<td class="l st">${stChip(x)}</td></tr>`).join('')}</tbody></table></div>
+   <p class="small-m noprint" style="margin:8px 0 0">Klik nama untuk membuka ringkasan, analisa kepribadian, dan analisa komprehensif peserta. Untuk melihat siapa tertinggi di satu tes, pakai tombol <b>Hasil per tes</b> di atas.</p></div>`;
   bindW(Vw);bindOpen(Vw)}
 
-function vKelompok(){const Vw=$('#view'),vis=V(),bio=vis.filter(x=>x.bio),psi=vis.filter(x=>x.psi),full=vis.filter(x=>x.full&&!x.gugur);
-  const comp=[['Nilai biodata',x=>x.N.n],['Portofolio & pengalaman',x=>x.N.p.n],['Kompetensi digital marketing',x=>x.N.d.n],['Produksi foto & video',x=>x.N.pr.n],['Komitmen',x=>x.N.k.n]];
-  const dmCat=Object.keys(BIO.DMCAT).map(k=>{const qs=BIO.DMQ.filter(q=>q.cat===k);const ok=bio.reduce((s,x)=>s+qs.filter(q=>x.bio.a[q.id]===dmKey(q)).length,0);return {l:BIO.DMCAT[k],v:bio.length?Math.round(ok/(qs.length*bio.length)*100):0}});
-  const dmQ=BIO.DMQ.map(q=>({q,p:bio.length?Math.round(bio.filter(x=>x.bio.a[q.id]===dmKey(q)).length/bio.length*100):0})).sort((a,b)=>a.p-b.p);
-  const papi=PSI.PD.map(d=>({l:d.c+' · '+d.n,v:psi.length?mean(psi.map(x=>x.s.pp.s[d.c])):0}));
-  Vw.innerHTML=kpis()+`
-  <div class="hl"><div class="card"><h3>Sebaran nilai akhir</h3>${full.length?histo(full.map(x=>x.F),[[0,49,'< 50',1],[50,59,'50–59',1],[60,69,'60–69'],[70,79,'70–79'],[80,100,'≥ 80']]):'<p class="small-m">Belum ada peserta yang lengkap.</p>'}<p class="small-m">Hanya peserta yang lengkap dua tes dan memenuhi syarat (n = ${full.length}).</p></div>
-   <div class="card"><h3>Status peserta</h3>${countBars(countBy(vis,x=>ST_LBL[x.st]),[ST_LBL.H,ST_LBL.K,ST_LBL.I,ST_LBL.X],'',vis.length)}</div></div>
-  <h3 class="grp">Biodata & Portofolio <small>(n = ${bio.length})</small></h3>
-  <div class="hl"><div class="card"><h3>Rata-rata komponen biodata</h3>${barsHTML(comp.map(([l,f])=>({l,v:bio.length?mean(bio.map(f)):0,t:bio.length?Math.round(mean(bio.map(f))):'—'})),100)}<p class="small-m">Nilai biodata = 40% portofolio + 35% kompetensi DM + 15% produksi + 10% komitmen.</p></div>
-   <div class="card"><h3>Kompetensi DM per kelompok soal</h3>${barsHTML(dmCat.map(x=>({l:x.l,v:x.v,t:x.v+'%'})),100,'g')}
-    <h4>Soal paling banyak salah</h4><ul class="impl">${dmQ.slice(0,5).map(x=>`<li><b>${x.p}% benar</b> · ${esc(x.q.label)} <small>(kunci: ${esc(dmKey(x.q))})</small></li>`).join('')}</ul></div></div>
-  <div class="hl"><div class="card"><h3>Pengalaman kelola media sosial</h3>${countBars(countBy(bio,x=>x.bio.a.lama),['> 2 tahun','1–2 tahun','6–12 bulan','< 6 bulan','Belum ada'],'',bio.length)}
-    <h4>Pengalaman iklan berbayar</h4>${countBars(countBy(bio,x=>x.bio.a.ads),['Rutin mengelola iklan dengan anggaran','Pernah mengelola Meta Ads/TikTok Ads','Pernah coba boost post','Belum pernah'],'',bio.length)}</div>
-   <div class="card"><h3>Pendidikan</h3>${countBars(countBy(bio,x=>x.bio.a.jenjang),['S2','S1','D4','D3','SMA/SMK'],'',bio.length)}
-    <h4>Perlengkapan produksi</h4>${countBars(countBy(bio,x=>x.bio.a.kamera),null,'',bio.length)}</div></div>
-  <h3 class="grp">Psikotes <small>(n = ${psi.length})</small></h3>
-  <div class="hl"><div class="card"><h3>Penalaran · Tes Pola Gambar (persentil)</h3>${psi.length?histo(psi.map(x=>x.s.nv.pct),[[0,4,'< 5',1],[5,24,'5–24',1],[25,49,'25–49'],[50,74,'50–74'],[75,94,'75–94'],[95,99,'≥ 95']]):''}<p class="small-m">Rata-rata benar ${psi.length?fmt1(mean(psi.map(x=>x.s.nv.raw))):'—'} dari 39 · median persentil ${psi.length?median(psi.map(x=>x.s.nv.pct)):'—'}.</p></div>
-   <div class="card"><h3>Cara kerja · Tes Cepat Cermat</h3>${countBars(countBy(psi,x=>x.s.kr?x.s.kr.prof.n:null),null,'g',psi.length)}<h4>Pola kurva</h4>${countBars(countBy(psi,x=>x.s.kr?x.s.kr.pola.nama:null),null,'',psi.length)}</div></div>
-  <div class="hl"><div class="card"><h3>Gaya perilaku utama (DISC)</h3>${countBars(countBy(psi,x=>x.s.dc.pu),null,'',psi.length)}<h4>Kepatuhan aturan & arahan (PAPI)</h4>${countBars(countBy(psi,x=>x.s.pt.lv),['Tinggi','Cukup','Rendah'],'g',psi.length)}</div>
-   <div class="card"><h3>Rata-rata preferensi kerja (PAPI, 0–9)</h3>${barsHTML(papi.map(x=>({l:x.l,v:x.v,t:fmt1(x.v)})),9)}</div></div>`;
-  bindOpen(Vw)}
+/* ── kepala halaman per tes ── */
+function tHead(t,apa,cara){return `<div class="card thead-c"><h3>${t}</h3><p style="margin:0">${apa}</p>${cara?`<p class="small-m" style="margin:6px 0 0">${cara}</p>`:''}</div>`}
+function anl(title,html){return `<section class="card sec anl"><h3><span class="num">A</span>${title}</h3>${html}</section>`}
+const top3=(L,f)=>L.filter(x=>f(x)!=null).sort((a,b)=>f(b)-f(a)).slice(0,3);
+const nmList=L=>lst(L.map(x=>'<b>'+esc(x.nama)+'</b>'));
+const pct=(n,d)=>d?Math.round(n/d*100):0;
 
+/* 1. Biodata */
+function vTBio(){const Vw=$('#view'),L=V().filter(x=>x.bio),n=L.length;if(!n){Vw.innerHTML='<div class="card empty"><b>Belum ada biodata</b></div>';return}
+  const comp=[['Portofolio & pengalaman',x=>x.N.p.n],['Kompetensi digital marketing',x=>x.N.d.n],['Produksi foto & video',x=>x.N.pr.n],['Kesediaan & komitmen',x=>x.N.k.n]];
+  const av=comp.map(([l,f])=>({l,v:mean(L.map(f))})).sort((a,b)=>b.v-a.v);
+  const dmCat=Object.keys(BIO.DMCAT).map(k=>{const qs=BIO.DMQ.filter(q=>q.cat===k);const ok=L.reduce((s,x)=>s+qs.filter(q=>x.bio.a[q.id]===dmKey(q)).length,0);return {l:BIO.DMCAT[k],v:Math.round(ok/(qs.length*n)*100)}}).sort((a,b)=>b.v-a.v);
+  const dmQ=BIO.DMQ.map(q=>({q,p:Math.round(L.filter(x=>x.bio.a[q.id]===dmKey(q)).length/n*100)})).sort((a,b)=>a.p-b.p);
+  const t=top3(L,x=>x.B),ver=L.filter(x=>x.g.st!=='H'&&!x.gugur).length,dm65=L.filter(x=>x.N.d.n>=65).length;
+  const cols=[{k:'nama',l:'Nama peserta',cl:'l',s:x=>x.nama,h:x=>cName(x,'bio')},
+   {k:'B',l:'Nilai biodata',t:'40% portofolio + 35% DM + 15% produksi + 10% komitmen',s:x=>x.B,h:x=>cHeat(x.B,x.B,'<b>'+x.B+'</b>')},
+   {k:'p',l:'Porto&shy;folio',t:'Portofolio & pengalaman',s:x=>x.N.p.n,h:x=>cHeat(x.N.p.n,x.N.p.n)},
+   {k:'d',l:'Kompe&shy;tensi DM',t:'Kompetensi digital marketing (25 soal)',s:x=>x.N.d.n,h:x=>cHeat(x.N.d.n,x.N.d.n,`${x.N.d.n}<small> · ${x.N.d.ok}/${x.N.d.tot}</small>`)},
+   {k:'pr',l:'Produksi',t:'Produksi foto & video',s:x=>x.N.pr.n,h:x=>cHeat(x.N.pr.n,x.N.pr.n)},
+   {k:'k',l:'Komit&shy;men',t:'Kesediaan & komitmen',s:x=>x.N.k.n,h:x=>cHeat(x.N.k.n,x.N.k.n)},
+   {k:'jur',l:'Jurusan · kampus',cl:'l',s:x=>x.bio.a.jurusan||'',h:x=>cTxt(`<span class="sm">${esc(titleCase(x.bio.a.jurusan||''))}<br><span class="mut">${esc(titleCase(x.bio.a.kampus||''))}</span></span>`,'l')},
+   {k:'st',l:'Verifikasi',cl:'l',s:x=>x.gugur?3:x.g.st==='H'?0:x.g.st==='K'?1:2,h:x=>`<td class="l st">${x.gugur?'<span class="fl" style="background:#B3121F;color:#fff">Tidak memenuhi</span>':x.g.st==='H'?'<span class="fl g">Aman</span>':`<span class="fl" style="background:var(--warn-soft);color:var(--warn)" title="${esc(x.g.items.filter(i=>i.on).map(i=>i.n).join(' · '))}">Cek: ${esc(x.g.items.filter(i=>i.on).map(i=>i.n.toLowerCase()).join(', '))}</span>`}</td>`}];
+  Vw.innerHTML=tHead('📋 Biodata & Portofolio','Gambaran menyeluruh dari isian biodata: portofolio & pengalaman, pengetahuan digital marketing (25 soal pilihan ganda), kemampuan produksi foto/video, serta kesediaan & komitmen mengikuti magang.','Nilai biodata = 40% portofolio + 35% kompetensi DM + 15% produksi + 10% komitmen. Lulusan D3 dan S1 diperlakukan sama.')+
+  anl('Analisa kelompok',`<p class="narasi">${n} peserta sudah mengisi biodata, dengan rata-rata nilai <b>${Math.round(mean(L.map(x=>x.B)))}/100</b>. Nilai biodata tertinggi diraih ${nmList(t)}. Komponen terkuat kelompok ini adalah <b>${esc(av[0].l.toLowerCase())}</b> (rata-rata ${Math.round(av[0].v)}), sedangkan yang paling lemah <b>${esc(av[av.length-1].l.toLowerCase())}</b> (rata-rata ${Math.round(av[av.length-1].v)}).</p>
+   <p class="narasi">Pada soal digital marketing, ${dm65} dari ${n} peserta (${pct(dm65,n)}%) menjawab benar minimal 65%. Materi yang paling dikuasai: <b>${esc(dmCat[0].l)}</b> (${dmCat[0].v}% benar); yang paling lemah: <b>${esc(dmCat[dmCat.length-1].l)}</b> (${dmCat[dmCat.length-1].v}% benar). ${ver?`${ver} peserta perlu diverifikasi (umumnya karena terlalu ingin tampil baik atau link portofolio tidak bisa dibuka), jadi cocokkan klaim mereka dengan bukti saat wawancara.`:''}</p>`)+
+  `<div class="card sec"><h3>Nilai biodata semua peserta</h3>${stable('bio',cols,L,'B')}${sortHint}</div>
+  <div class="hl"><div class="card"><h3>Rata-rata komponen</h3>${barsHTML(av.map(x=>({l:x.l,v:x.v,t:Math.round(x.v)})),100)}</div>
+   <div class="card"><h3>Kompetensi DM per materi</h3>${barsHTML(dmCat.map(x=>({l:x.l,v:x.v,t:x.v+'%'})),100,'g')}<h4>Soal paling banyak salah</h4><ul class="impl">${dmQ.slice(0,5).map(x=>`<li><b>${x.p}% benar</b> · ${esc(x.q.label)} <small>(kunci: ${esc(dmKey(x.q))})</small></li>`).join('')}</ul></div></div>`;
+  bindSort(Vw);bindOpen(Vw)}
+
+/* 2. Portofolio */
+function vTPorto(){const Vw=$('#view'),L=V().filter(x=>x.bio),n=L.length;if(!n){Vw.innerHTML='<div class="card empty"><b>Belum ada biodata</b></div>';return}
+  const a=x=>x.bio.a,t=top3(L,x=>x.N.p.n),kuat=L.filter(x=>x.N.p.lv==='Kuat').length,lemah=L.filter(x=>x.N.p.lv==='Lemah').length;
+  const okLink=L.filter(x=>isURL(a(x).link_porto)).length,okFV=L.filter(x=>isURL(a(x).link_foto)||isURL(a(x).link_video)).length,ads=L.filter(x=>/Rutin|Pernah mengelola/.test(a(x).ads||'')).length,lama2=L.filter(x=>/> 2|1–2/.test(a(x).lama||'')).length;
+  const parts=L[0].N.p.part.map((p,i)=>({l:p[0],v:mean(L.map(x=>x.N.p.part[i][1]/x.N.p.part[i][2]*100))})).sort((x,y)=>y.v-x.v);
+  const LAMA=['Belum ada','< 6 bulan','6–12 bulan','1–2 tahun','> 2 tahun'];
+  const cols=[{k:'nama',l:'Nama peserta',cl:'l',s:x=>x.nama,h:x=>cName(x,'porto')},
+   {k:'p',l:'Skor porto&shy;folio',t:'Skor portofolio & pengalaman (0–100)',s:x=>x.N.p.n,h:x=>cHeat(x.N.p.n,x.N.p.n,`<b>${x.N.p.n}</b><small> · ${esc(x.N.p.lv)}</small>`)},
+   {k:'lama',l:'Pengalaman medsos',s:x=>LAMA.indexOf(a(x).lama),h:x=>cTxt(esc(a(x).lama||''),'sm')},
+   {k:'akun',l:'Akun dikelola',s:x=>a(x).jml_akun||'',h:x=>cTxt(esc(a(x).jml_akun||''),'sm')},
+   {k:'fol',l:'Follower terbesar',s:x=>a(x).follower||'',h:x=>cTxt(esc(a(x).follower||''),'sm')},
+   {k:'ads',l:'Iklan berbayar',s:x=>a(x).ads||'',h:x=>cTxt(esc(a(x).ads||''),'sm')},
+   {k:'pr',l:'Produksi foto/video',t:'Skor produksi foto & video',s:x=>x.N.pr.n,h:x=>cHeat(x.N.pr.n,x.N.pr.n)},
+   {k:'lp',l:'Link porto&shy;folio',s:x=>isURL(a(x).link_porto)?1:0,h:x=>cTxt(linkCell(a(x).link_porto))},
+   {k:'lf',l:'Foto',s:x=>isURL(a(x).link_foto)?1:0,h:x=>cTxt(linkCell(a(x).link_foto))},
+   {k:'lv',l:'Video',s:x=>isURL(a(x).link_video)?1:0,h:x=>cTxt(linkCell(a(x).link_video))},
+   {k:'li',l:'Insight',s:x=>isURL(a(x).link_insight)?1:0,h:x=>cTxt(linkCell(a(x).link_insight))},
+   {k:'ang',l:'Angka hasil kampanye',cl:'l',s:x=>a(x).kampanye_angka||'',h:x=>cTxt(`<span class="sm">${esc(String(a(x).kampanye_angka||'').slice(0,80))}</span>`,'l wr')}];
+  Vw.innerHTML=tHead('🎨 Portofolio & Pengalaman','Menilai bukti karya dan pengalaman nyata mengelola media sosial: lama pengalaman, jumlah akun dan follower, iklan berbayar, bukti hasil kampanye, link portofolio/foto/video, dan aplikasi yang dikuasai.','Skor portofolio: lama pengalaman 20 · iklan berbayar 15 · bukti hasil kampanye 15 · akun dikelola 10 · follower 10 · link portofolio 10 · link foto & video 10 · aplikasi 10. Kuat ≥ 70 · cukup 45–69 · lemah < 45.')+
+  anl('Analisa kelompok',`<p class="narasi">Rata-rata skor portofolio <b>${Math.round(mean(L.map(x=>x.N.p.n)))}/100</b>. ${kuat} peserta tergolong <b>kuat</b>, ${n-kuat-lemah} cukup, dan ${lemah} lemah. Portofolio terkuat dimiliki ${nmList(t)}.</p>
+   <p class="narasi">${lama2} dari ${n} peserta (${pct(lama2,n)}%) sudah berpengalaman lebih dari 1 tahun dan ${ads} peserta (${pct(ads,n)}%) pernah mengelola iklan berbayar. ${okLink} peserta melampirkan link portofolio yang bisa dibuka dan ${okFV} melampirkan link karya foto/video. Bagian terkuat kelompok: <b>${esc(parts[0].l.toLowerCase())}</b>; yang paling sering kosong atau lemah: <b>${esc(parts[parts.length-1].l.toLowerCase())}</b>.</p>
+   <p class="small-m">Skor ini dihitung dari isian dan keberadaan link, belum dari mutu karya. Buka link karya peserta teratas sebelum wawancara untuk menilai kualitas visual, konsistensi, dan hasil nyatanya.</p>`)+
+  `<div class="card sec"><h3>Portofolio semua peserta</h3>${stable('porto',cols,L,'p')}${sortHint}</div>
+  <div class="hl"><div class="card"><h3>Kekuatan per unsur portofolio (rata-rata % dari skor maksimal)</h3>${barsHTML(parts.map(x=>({l:x.l,v:x.v,t:Math.round(x.v)+'%'})),100,'g')}</div>
+   <div class="card"><h3>Lama pengalaman kelola media sosial</h3>${countBars(countBy(L,x=>a(x).lama),LAMA.slice().reverse(),'',n)}<h4>Perlengkapan produksi</h4>${countBars(countBy(L,x=>a(x).kamera),null,'',n)}</div></div>`;
+  bindSort(Vw);bindOpen(Vw)}
+
+/* 3. NV */
+function vTNv(){const Vw=$('#view'),L=V().filter(x=>x.psi),n=L.length;if(!n){Vw.innerHTML='<div class="card empty"><b>Belum ada psikotes</b></div>';return}
+  const nv=x=>x.s.nv,t=top3(L,x=>nv(x).raw+nv(x).pct/1000),hi=L.filter(x=>nv(x).pct>=75).length,lo=L.filter(x=>nv(x).pct<25).length;
+  const blk=[0,1,2].map(i=>({l:L[0].s.nv.blok[i].label,v:mean(L.map(x=>nv(x).blok[i].n/nv(x).blok[i].tot*100))}));
+  const cols=[{k:'nama',l:'Nama peserta',cl:'l',s:x=>x.nama,h:x=>cName(x,'nv')},
+   {k:'raw',l:'Benar dari 39',s:x=>nv(x).raw+nv(x).pct/1000,h:x=>cHeat(nv(x).raw,35+nv(x).pct*.6,'<b>'+nv(x).raw+'</b>')},
+   {k:'pct',l:'Persen&shy;til',t:'Persentil terhadap norma dewasa umum (50 = rata-rata)',s:x=>nv(x).pct,h:x=>cHeat(nv(x).pct,35+nv(x).pct*.6)},
+   {k:'cls',l:'Kategori',cl:'l',s:x=>nv(x).ss,h:x=>cTxt(esc(nv(x).cls),'l sm')},
+   {k:'b1',l:'Blok 1<br><small>mudah</small>',s:x=>nv(x).blok[0].n,h:x=>cTxt(nv(x).blok[0].n+'/'+nv(x).blok[0].tot)},
+   {k:'b2',l:'Blok 2<br><small>sedang</small>',s:x=>nv(x).blok[1].n,h:x=>cTxt(nv(x).blok[1].n+'/'+nv(x).blok[1].tot)},
+   {k:'b3',l:'Blok 3<br><small>sulit</small>',s:x=>nv(x).blok[2].n,h:x=>cTxt(nv(x).blok[2].n+'/'+nv(x).blok[2].tot)},
+   {k:'ks',l:'Kosong',s:x=>nv(x).kosong,h:x=>cTxt(nv(x).kosong)},
+   {k:'mnt',l:'Waktu',t:'Menit yang dipakai (batas 30 menit)',s:x=>nv(x).mnt,h:x=>cTxt(nv(x).mnt!=null?nv(x).mnt+' mnt'+(nv(x).exp?' <small class="mut">habis</small>':''):'')}];
+  Vw.innerHTML=tHead('🧩 Tes Pola Gambar · Penalaran Nonverbal (NV)','Mengukur kemampuan menangkap pola, aturan, dan hubungan logis dari gambar. Ini cerminan kecerdasan dasar: seberapa cepat seseorang memahami hal baru, membaca data, dan memecahkan masalah tanpa bergantung pada pengetahuan hafalan.','39 soal dalam 30 menit, makin ke belakang makin sulit. Persentil 50 = setara rata-rata orang dewasa; ≥ 75 di atas rata-rata; < 25 di bawah rata-rata.')+
+  anl('Analisa kelompok',`<p class="narasi">Rata-rata benar <b>${fmt1(mean(L.map(x=>nv(x).raw)))} dari 39</b> (median persentil ${median(L.map(x=>nv(x).pct))}). ${hi} peserta berada <b>di atas rata-rata</b> (persentil ≥ 75), ${n-hi-lo} setara rata-rata, dan ${lo} di bawah rata-rata. Penalaran tertinggi: ${nmList(t)}.</p>
+   <p class="narasi">Ketepatan per blok: ${blk.map(b=>`${esc(b.l)} ${Math.round(b.v)}%`).join(' · ')}. ${blk[2].v<40?'Hampir semua peserta kesulitan di soal-soal sulit, jadi pembeda utamanya ada di blok 2–3.':'Sebagian peserta tetap mampu menyelesaikan soal sulit.'} Untuk posisi Digital Marketing, penalaran yang baik membantu membaca insight, menganalisis performa konten, dan cepat belajar fitur platform baru.</p>`)+
+  `<div class="card sec"><h3>Hasil NV semua peserta</h3>${stable('nv',cols,L,'raw')}${sortHint}</div>
+  <div class="hl"><div class="card"><h3>Sebaran persentil</h3>${histo(L.map(x=>nv(x).pct),[[0,4,'< 5',1],[5,24,'5–24',1],[25,49,'25–49'],[50,74,'50–74'],[75,94,'75–94'],[95,99,'≥ 95']])}</div>
+   <div class="card"><h3>Kategori</h3>${countBars(countBy(L,x=>nv(x).cls),['Sangat Superior','Superior','Rata-rata Atas','Rata-rata','Rata-rata Bawah','Borderline','Sangat Rendah'],'g',n)}</div></div>`;
+  bindSort(Vw);bindOpen(Vw)}
+
+/* 4. Kraepelin */
+const KN=k=>PSI.KAT_NAMA[k]||'—';
+const kCell=(k,sub)=>cHeat(k,k*20,`${KN(k)}${sub!=null?`<br><small>${sub}</small>`:''}`);
+function vTKr(){const Vw=$('#view'),L=V().filter(x=>x.psi&&x.s.kr),n=L.length;if(!n){Vw.innerHTML='<div class="card empty"><b>Belum ada data Kraepelin</b></div>';return}
+  const kr=x=>x.s.kr,t=top3(L,x=>kr(x).idx),ct=L.filter(x=>kr(x).prof.n==='Cepat & Teliti'),tl=L.filter(x=>kr(x).kat.tianker<=2),hn=L.filter(x=>kr(x).kat.hanker<=2);
+  const asp=[['Kecepatan (Panker)',x=>kr(x).kat.panker],['Ketelitian (Tianker)',x=>kr(x).kat.tianker],['Keajegan (Janker)',x=>Math.round((kr(x).kat.jankerR+kr(x).kat.jankerAD)/2)],['Ketahanan (Hanker)',x=>kr(x).kat.hanker]].map(([l,f])=>({l,v:mean(L.map(f))}));
+  const cols=[{k:'nama',l:'Nama peserta',cl:'l',s:x=>x.nama,h:x=>cName(x,'kr')},
+   {k:'idx',l:'Indeks kerja',t:'Indeks umum Kraepelin 1–5 (skala 0–100 di nilai psikotes)',s:x=>kr(x).idx,h:x=>cHeat(x.s.krN,x.s.krN,`<b>${fmt1(kr(x).idx)}</b><small> /5</small>`)},
+   {k:'prof',l:'Profil kerja',cl:'l',s:x=>kr(x).prof.n,h:x=>cTxt(`<b class="sm">${esc(kr(x).prof.n)}</b>`,'l')},
+   {k:'pan',l:'Kece&shy;patan',t:'Rata-rata jawaban per lajur',s:x=>kr(x).sk.panker,h:x=>kCell(kr(x).kat.panker,fmt1(kr(x).sk.panker)+'/lajur')},
+   {k:'tian',l:'Keteli&shy;tian',t:'Jumlah salah (sampel 15 lajur)',s:x=>kr(x).kat.tianker*100-kr(x).sk.tianker,h:x=>kCell(kr(x).kat.tianker,kr(x).sk.tianker+' salah')},
+   {k:'jan',l:'Kea&shy;jegan',t:'Kestabilan dari lajur ke lajur',s:x=>kr(x).kat.jankerR+kr(x).kat.jankerAD,h:x=>kCell(Math.round((kr(x).kat.jankerR+kr(x).kat.jankerAD)/2),'rentang '+kr(x).sk.jankerR)},
+   {k:'han',l:'Keta&shy;hanan',t:'Perubahan hasil dari awal ke akhir',s:x=>kr(x).kat.hanker,h:x=>kCell(kr(x).kat.hanker,(kr(x).sk.hanker>0?'+':'')+Math.round(kr(x).sk.hanker))},
+   {k:'pola',l:'Pola kurva',cl:'l',s:x=>kr(x).pola.nama,h:x=>cTxt(`<span class="sm">${esc(kr(x).pola.nama)}</span>`,'l')},
+   {k:'tot',l:'Total benar',s:x=>kr(x).sk.total,h:x=>cTxt(kr(x).sk.total)}];
+  Vw.innerHTML=tHead('⚡ Tes Cepat Cermat · Kraepelin','Mengukur sikap kerja saat mengerjakan tugas sederhana yang berulang di bawah tekanan waktu: kecepatan, ketelitian, kestabilan ritme, dan daya tahan sampai akhir. Ini gambaran cara ia bekerja sehari-hari, misalnya saat mengunggah dan merapikan banyak konten.','50 lajur × 15 detik. Kategori: Baik Sekali · Baik · Sedang · Kurang · Kurang Sekali (norma Diploma/S1).')+
+  anl('Analisa kelompok',`<p class="narasi">${ct.length} dari ${n} peserta berprofil <b>Cepat & Teliti</b>${ct.length?' ('+nmList(ct.slice(0,6))+(ct.length>6?', dll.':'')+')':''}, yaitu profil paling produktif. Indeks kerja tertinggi: ${nmList(t)}.</p>
+   <p class="narasi">Rata-rata kategori kelompok: ${asp.map(a=>`${esc(a.l.split(' (')[0].toLowerCase())} ${fmt1(a.v)}/5`).join(' · ')}. ${tl.length?`<b>${tl.length} peserta ketelitiannya rendah</b> (${nmList(tl.slice(0,5))}${tl.length>5?', dll.':''}); di posisi DM, risikonya salah ketik caption, salah jadwal unggah, atau salah membaca data. `:''}${hn.length?`${hn.length} peserta daya tahannya menurun di akhir tes, jadi perlu jeda terjadwal saat produksi panjang.`:''}</p>`)+
+  `<div class="card sec"><h3>Hasil Kraepelin semua peserta</h3>${stable('kr',cols,L,'idx')}${sortHint}</div>
+  <div class="hl"><div class="card"><h3>Profil kerja</h3>${countBars(countBy(L,x=>kr(x).prof.n),['Cepat & Teliti','Seimbang / Moderat','Lambat tapi Teliti','Cepat tapi Ceroboh','Lambat & Kurang Teliti'],'g',n)}<h4>Pola kurva</h4>${countBars(countBy(L,x=>kr(x).pola.nama),null,'',n)}</div>
+   <div class="card"><h3>Rata-rata kategori per aspek (1–5)</h3>${barsHTML(asp.map(a=>({l:a.l,v:a.v,t:fmt1(a.v)})),5,'g')}</div></div>`;
+  bindSort(Vw);bindOpen(Vw)}
+
+/* 5. DISC */
+const DISC_ARTI={D:'Dominance · tegas, berani memutuskan, mengejar hasil',I:'Influence · ramah, ekspresif, pandai memengaruhi orang',S:'Steadiness · tenang, sabar, setia, konsisten',C:'Compliance · teliti, rapi, patuh pada standar & aturan'};
+function vTDisc(){const Vw=$('#view'),L=V().filter(x=>x.psi),n=L.length;if(!n){Vw.innerHTML='<div class="card empty"><b>Belum ada psikotes</b></div>';return}
+  const g=x=>x.s.dc.g3,first=countBy(L,x=>x.s.dc.pu[0]);
+  const hiDim=['D','I','S','C'].map(d=>({d,L:L.slice().sort((a,b)=>g(b)[d]-g(a)[d]).slice(0,3)}));
+  const strs=L.filter(x=>x.s.dc.stress.spesial.length);
+  const dcol=d=>({k:d,l:`<b>${d}</b>`,t:DISC_ARTI[d]+' (Grafik 3, gambaran sehari-hari)',s:x=>g(x)[d],h:x=>cHeat(g(x)[d],60+g(x)[d]*5,(g(x)[d]>0?'+':'')+g(x)[d])});
+  const cols=[{k:'nama',l:'Nama peserta',cl:'l',s:x=>x.nama,h:x=>cName(x,'disc')},
+   {k:'pu',l:'Gaya utama',s:x=>x.s.dc.pu,h:x=>cTxt(`<b style="font-size:15px">${esc(x.s.dc.pu)}</b>`)},
+   {k:'tipe',l:'Arti singkat',cl:'l',s:x=>PSI.getTypeShortDesc(x.s.dc.pu),h:x=>cTxt(`<span class="sm">${esc(PSI.getTypeShortDesc(x.s.dc.pu))}</span>`,'l wr')},
+   dcol('D'),dcol('I'),dcol('S'),dcol('C'),
+   {k:'prof',l:'Profil',cl:'l',s:x=>x.s.dc.trait.profile,h:x=>cTxt(`<span class="sm">${esc(x.s.dc.trait.profile)}</span>`,'l')},
+   {k:'str',l:'Potensi stres',cl:'l',s:x=>x.s.dc.stress.potensi,h:x=>cTxt(`<span class="sm" style="color:${x.s.dc.stress.pc}">${esc(x.s.dc.stress.potensi.split(' - ')[0])}</span>${x.s.dc.stress.spesial.length?'<br><small class="mut">'+esc(x.s.dc.stress.spesial.join(', '))+'</small>':''}`,'l')}];
+  Vw.innerHTML=tHead('🧭 Gaya Perilaku · DISC','Menggambarkan gaya perilaku yang paling sering muncul: cara mengambil keputusan, berkomunikasi, menghadapi tekanan, dan bekerja dengan orang lain. DISC tidak punya nilai benar-salah; yang dilihat adalah kecocokan gaya dengan tuntutan peran.',`${Object.entries(DISC_ARTI).map(([k,v])=>'<b>'+k+'</b> = '+esc(v)).join(' · ')}. Angka D/I/S/C diambil dari Grafik 3 (gambaran diri sehari-hari): makin tinggi (+), makin kuat gaya itu.`)+
+  anl('Analisa kelompok',`<p class="narasi">Komposisi gaya utama: ${['D','I','S','C'].map(d=>`<b>${d}</b> ${first[d]||0} orang`).join(' · ')}. ${(first.S||0)+(first.C||0)>n/2?'Kelompok ini didominasi gaya tenang dan teliti (S/C): cocok untuk pekerjaan yang konsisten dan taat aturan, tetapi perlu didorong agar berani tampil, bereksperimen, dan cepat merespons tren.':'Kelompok ini cukup banyak yang bergaya ekspresif atau tegas (D/I): kuat di ide dan interaksi, tetapi perlu dipastikan disiplin pada aturan dan detail.'}</p>
+   <ul class="impl">${hiDim.map(h=>`<li><b>${h.d} tertinggi</b> (${esc(DISC_ARTI[h.d].split(' · ')[1])}): ${nmList(h.L)}</li>`).join('')}</ul>
+   <p class="narasi">Untuk Digital Marketing di PT DAS, gaya <b>I</b> membantu membangun interaksi dan tampil di depan kamera, sedangkan gaya <b>C</b> menjamin ketelitian dan kepatuhan pada aturan. ${strs.length?`${strs.length} peserta menunjukkan pola tekanan atau kelelahan saat tes (${nmList(strs.slice(0,5))}${strs.length>5?', dll.':''}); tanyakan kondisinya di wawancara.`:''}</p>`)+
+  `<div class="card sec"><h3>Profil DISC semua peserta</h3>${stable('disc',cols,L,'pu',{asc:1,norank:1})}${sortHint.replace('🥇🥈🥉 = tiga tertinggi di tes ini.','Klik kolom D, I, S, atau C untuk melihat siapa yang paling kuat di gaya itu.')}</div>
+  <div class="hl"><div class="card"><h3>Gaya utama</h3>${countBars(countBy(L,x=>x.s.dc.pu),null,'',n)}</div>
+   <div class="card"><h3>Potensi stres</h3>${countBars(countBy(L,x=>x.s.dc.stress.potensi.split(' - ')[0]),null,'',n)}</div></div>`;
+  bindSort(Vw);bindOpen(Vw)}
+
+/* 6. PAPI */
+function vTPapi(){const Vw=$('#view'),L=V().filter(x=>x.psi),n=L.length;if(!n){Vw.innerHTML='<div class="card empty"><b>Belum ada psikotes</b></div>';return}
+  const pp=x=>x.s.pp.s,t=top3(L,x=>x.s.fit),tp=top3(L,x=>x.s.pt.v);
+  const D=PSI.PGRP.flatMap(gr=>PSI.PD.filter(d=>d.g===gr));
+  const avg=D.map(d=>({d,v:mean(L.map(x=>pp(x)[d.c]))})).sort((a,b)=>b.v-a.v);
+  const ptc=countBy(L,x=>x.s.pt.lv);
+  const grp=`<tr class="grp"><th colspan="4"></th>${PSI.PGRP.map((gr,i)=>`<th colspan="${PSI.PD.filter(d=>d.g===gr).length}" class="pgh ${i%2?'g-psi':'g-bio'}">${esc(gr)}</th>`).join('')}</tr>`;
+  const cols=[{k:'nama',l:'Nama peserta',cl:'l',s:x=>x.nama,h:x=>cName(x,'papi')},
+   {k:'fit',l:'Cocok posisi DM',t:'Kecocokan preferensi kerja dengan posisi Digital Marketing (0–100)',s:x=>x.s.fit,h:x=>cHeat(x.s.fit,x.s.fit,'<b>'+x.s.fit+'</b>')},
+   {k:'pt',l:'Patuh aturan',t:'Rata-rata F·W·C·N (0–9)',s:x=>x.s.pt.v,h:x=>cHeat(fmt1(x.s.pt.v),10+x.s.pt.v*10,`${esc(x.s.pt.lv)}<br><small>${fmt1(x.s.pt.v)}</small>`)},
+   ...D.map(d=>({k:d.c,l:`<b>${d.c}</b>`,t:d.c+' · '+d.n+' ('+d.g+')',cl:'ppc',s:x=>pp(x)[d.c],h:x=>cHeat(pp(x)[d.c],10+pp(x)[d.c]*10)}))];
+  Vw.innerHTML=tHead('🗂️ Preferensi Kerja · PAPI Kostick','Menggambarkan kebutuhan dan cara kerja yang disukai: dorongan berprestasi, kepemimpinan, ritme kerja, cara bergaul, keteraturan, dan sikap terhadap atasan & aturan. Hasilnya dipakai untuk menilai kecocokan dengan tuntutan posisi Digital Marketing dan budaya kerja PT DAS.','Skala 0–9 per aspek (hijau = tinggi, jingga = rendah). Patuh aturan = rata-rata F (patuh pada atasan), W (butuh aturan jelas), C (teratur), dan N (tuntas). Arahkan kursor ke kode huruf untuk melihat nama aspeknya.')+
+  anl('Analisa kelompok',`<p class="narasi">Rata-rata kecocokan dengan posisi DM <b>${Math.round(mean(L.map(x=>x.s.fit)))}/100</b>; paling cocok: ${nmList(t)}. Kepatuhan pada aturan: <b>${ptc.Tinggi||0} tinggi</b>, ${ptc.Cukup||0} cukup, ${ptc.Rendah||0} rendah. Paling patuh: ${nmList(tp)}.</p>
+   <p class="narasi">Secara kelompok, aspek yang paling menonjol: ${avg.slice(0,3).map(a=>`<b>${esc(a.d.n.toLowerCase())}</b> (${a.d.c} ${fmt1(a.v)})`).join(', ')}. Yang paling rendah: ${avg.slice(-3).map(a=>`<b>${esc(a.d.n.toLowerCase())}</b> (${a.d.c} ${fmt1(a.v)})`).join(', ')}. ${(ptc.Rendah||0)?`Peserta dengan kepatuhan rendah perlu didalami di wawancara, karena disiplin dan patuh aturan adalah syarat wajib di PT DAS.`:''}</p>`)+
+  `<div class="card sec"><h3>Preferensi kerja semua peserta</h3>${stable('papi',cols,L,'fit',{grp})}${sortHint}</div>
+  <div class="card"><h3>Kamus aspek PAPI</h3><div class="pdict">${D.map(d=>`<div><b>${d.c}</b> ${esc(d.n)}<small>${esc(d.g)} · rata-rata ${fmt1(mean(L.map(x=>pp(x)[d.c])))}</small></div>`).join('')}</div></div>`;
+  bindSort(Vw);bindOpen(Vw)}
+
+/* ── daftar individu ── */
 function vIndividu(){const Vw=$('#view');if(SEL){if(SUB==='bio'||SUB==='psi')vReport();else vDetail();return}
   const flt={Semua:()=>true,'Lengkap':x=>x.full,['★ '+SHORT+' besar']:x=>x.short,'Perlu verifikasi':x=>x.st==='K','Belum lengkap':x=>x.st==='I','Tidak memenuhi':x=>x.gugur};
   const hay=x=>(x.nama+' '+JSON.stringify(Object.assign({},x.bio?x.bio.a:{},{foto:''}))+' '+(x.psi?x.psi.a.nama:'')).toLowerCase();
@@ -1608,42 +1802,117 @@ function vIndividu(){const Vw=$('#view');if(SEL){if(SUB==='bio'||SUB==='psi')vRe
   const srt={akhir:null,bio:(a,b)=>(b.B??-1)-(a.B??-1),psi:(a,b)=>(b.Ps??-1)-(a.Ps??-1),nama:(a,b)=>a.nama.localeCompare(b.nama)}[SORT];list=srt?list.slice().sort(srt):ranked(list);
   Vw.innerHTML=`<div class="filters">${Object.keys(flt).map(k=>`<button type="button" class="chip ${FIL===k?'on':''}" data-flt="${esc(k)}">${esc(k)} <small>${V().filter(flt[k]).length}</small></button>`).join('')}<input class="in" id="q" placeholder="Cari nama, kampus, jurusan…" value="${esc(Q)}"></div>
    <div class="filters" style="margin-top:-6px">${[['akhir','Nilai akhir'],['bio','Nilai biodata'],['psi','Nilai psikotes'],['nama','Nama A–Z']].map(([k,t])=>`<button type="button" class="chip ${SORT===k?'on':''}" data-sort="${k}">${t}</button>`).join('')}</div>
-   <div class="plist">${list.map(x=>{const a=x.a;return `<div class="card pc" tabindex="0" role="button" data-open="${esc(x.id)}"${x.gugur?' style="opacity:.82;border-color:#B3121F;border-width:2px"':x.st==='K'?' style="border-color:var(--warn);border-width:2px"':''}><div class="pc-top">${avHTML(x)}<div style="min-width:0"><b>${x.rank?x.rank+'. ':''}${esc(x.nama)}</b><small>${esc([x.bio?(a.jenjang||'')+' '+(a.jurusan||''):x.psi.a.pend,x.bio?a.kampus:''].filter(Boolean).join(' · '))}</small></div><span class="mixb">${x.F??'–'}</span></div>
-     <div class="flags">${stChip(x)}${x.N?`<span class="fl">Biodata ${x.B}</span><span class="fl ${x.N.d.n>=65?'g':''}">DM ${x.N.d.n}</span>`:''}${x.s?`<span class="fl">Psikotes ${x.Ps}</span><span class="fl">NV P${x.s.nv.pct}</span><span class="fl">DISC ${esc(x.s.dc.pu)}</span><span class="fl ${x.s.pt.lv==='Tinggi'?'g':''}">Patuh ${esc(x.s.pt.lv.toLowerCase())}</span>`:''}</div></div>`}).join('')||'<div class="card empty"><b>Tidak ada yang cocok</b><span>Ubah filter atau kata kunci.</span></div>'}</div>`;
+   <div class="plist">${list.map(x=>{const a=x.a;return `<div class="card pc" tabindex="0" role="button" data-open="${esc(x.id)}"${x.gugur?' style="opacity:.82;border-color:#B3121F;border-width:2px"':x.st==='K'?' style="border-color:var(--warn);border-width:2px"':''}><div class="pc-top">${avHTML(x)}<div style="min-width:0"><b>${x.rank?x.rank+'. ':''}${esc(x.nama)}</b><small>${esc(x.bio?[titleCase(a.jurusan||''),titleCase(a.kampus||'')].filter(Boolean).join(' · '):'Biodata belum masuk')}</small></div><span class="mixb">${x.F??'–'}</span></div>
+     <div class="flags">${stChip(x)}${x.N?`<span class="fl">Biodata ${x.B}</span><span class="fl ${x.N.p.n>=70?'g':''}">Porto ${x.N.p.n}</span>`:''}${x.s?`<span class="fl">Psikotes ${x.Ps}</span><span class="fl">NV P${x.s.nv.pct}</span><span class="fl">DISC ${esc(x.s.dc.pu)}</span><span class="fl ${x.s.pt.lv==='Tinggi'?'g':''}">Patuh ${esc(x.s.pt.lv.toLowerCase())}</span>`:''}</div></div>`}).join('')||'<div class="card empty"><b>Tidak ada yang cocok</b><span>Ubah filter atau kata kunci.</span></div>'}</div>`;
   Vw.querySelectorAll('[data-flt]').forEach(b=>b.onclick=()=>{FIL=b.dataset.flt;render()});
   Vw.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{SORT=b.dataset.sort;render()});
   $('#q').oninput=ev=>{Q=ev.target.value;clearTimeout(window._qt);window._qt=setTimeout(()=>{render();const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)};
   bindOpen(Vw)}
 
-function subTabs(x){return `<div class="tabs noprint" style="margin-top:4px">${[['gab','Ringkasan gabungan',1],['bio','Laporan Biodata & Portofolio',x.bio],['psi','Laporan Psikotes',x.psi]].map(([k,t,on])=>`<button type="button" class="tab ${SUB===k?'on':''}" data-sub="${k}" ${on?'':'disabled style="opacity:.45;cursor:not-allowed" title="Belum masuk"'}>${t}</button>`).join('')}</div>`}
+/* ── halaman peserta ── */
+const SUBS=[['gab','Ringkasan & analisa',x=>1],['bio','📋 Biodata',x=>x.bio],['porto','🎨 Portofolio',x=>x.bio],['nv','🧩 NV',x=>x.psi],['kr','⚡ Kraepelin',x=>x.psi&&x.s.kr],['disc','🧭 DISC',x=>x.psi],['papi','🗂️ PAPI Kostick',x=>x.psi],['psi','Laporan psikotes lengkap',x=>x.psi]];
+function subTabs(x){return `<div class="subbar noprint">${SUBS.map(([k,t,on])=>`<button type="button" class="tbtn ${SUB===k?'on':''}" data-sub="${k}" ${on(x)?'':'disabled title="Belum masuk"'}>${t}</button>`).join('')}</div>`}
 function navRow(x){const L=ranked(V()),i=L.indexOf(x),pv=L[(i-1+L.length)%L.length],nx=L[(i+1)%L.length];
   return `<div class="row noprint" style="justify-content:space-between"><button class="btn btn-s btn-sm" id="bBackD" type="button">← Semua peserta</button><span class="row"><button class="btn btn-s btn-sm" data-go="${esc(pv.id)}" type="button">‹ ${esc(pv.nama.split(' ')[0])}</button><button class="btn btn-s btn-sm" data-go="${esc(nx.id)}" type="button">${esc(nx.nama.split(' ')[0])} ›</button></span></div>`}
 function bindNav(){$('#bBackD').onclick=()=>{SEL=null;SUB='gab';render();window.scrollTo(0,0)};
   R().querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{SEL=b.dataset.go;render();window.scrollTo(0,0)});
   R().querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{if(b.disabled)return;SUB=b.dataset.sub;render();window.scrollTo(0,0)})}
+function headCard(x){const b=x.bio&&x.bio.a,a=x.a;
+  const meta=[b&&esc(titleCase(b.jurusan||'')),b&&esc(titleCase(b.kampus||'')),b&&age(b.tgl_lahir)&&age(b.tgl_lahir)+' tahun',b&&esc(b.domisili||''),a.wa&&'WA '+esc(a.wa),b&&b.email&&esc(b.email)].filter(Boolean).join(' · ')||'Biodata belum masuk';
+  return `<div class="card det-h">${avHTML(x,1)}<div style="flex:1;min-width:220px"><h2>${esc(x.nama)}${b&&b.panggilan?` <span style="color:var(--muted);font-weight:600;font-size:.7em">“${esc(b.panggilan)}”</span>`:''}</h2><div class="meta">${meta}</div><div class="meta" style="margin-top:6px">${stChip(x)}${x.rank?` <span class="fl">Peringkat ${x.rank} dari ${V().filter(y=>y.rank).length}</span>`:''}</div></div><div class="mixbig"><b>${x.F??'–'}</b><small>${x.F!=null?'Nilai akhir':'Belum lengkap'}</small></div></div>`}
 function vReport(){const x=P.find(y=>y.id===SEL);if(!x){SEL=null;render();return}
   $('#view').innerHTML=`<div class="noprint">${navRow(x)}</div>${subTabs(x)}<div id="vRoom"><div id="room" class="dash rep"></div></div>`;
   bindNav();if(SUB==='bio'&&x.bio)BIO.detail($('#room'),Object.assign({},x.bio));else if(SUB==='psi'&&x.psi)PSI.detail($('#room'),Object.assign(psiE(x),{s:undefined}));else{SUB='gab';render();return}
-  const mb=$('#room #bBack');if(mb){const r=mb.closest('.row');mb.remove();if(r)r.style.justifyContent='flex-end'}}
+  const mb=$('#room #bBack');if(mb){const r=mb.closest('.row');mb.remove();if(r)r.style.justifyContent='flex-end'}
+  const del=$('#room #bDel');if(del)del.remove()}
+
+/* ambil satu bagian dari laporan modul tes */
+function grab(mod,e,pick){const tmp=document.createElement('div');tmp.style.display='none';document.body.appendChild(tmp);let out='';
+  try{mod.detail(tmp,e);out=pick(tmp)||''}catch(err){console.error(err)}tmp.remove();return out}
+const psiSec=(x,n)=>grab(PSI,Object.assign(psiE(x),{s:undefined}),t=>{const s=[...t.querySelectorAll('section.card.sec')].find(s=>{const nm=s.querySelector('.num');return nm&&nm.textContent.trim()===String(n)});return s?s.outerHTML:''});
+function rankIn(x,has,f){const L=V().filter(has).sort((a,b)=>f(b)-f(a));const i=L.indexOf(x);return i<0?'':`<span class="fl g">Peringkat ${i+1} dari ${L.length} di tes ini</span>`}
+
+/* analisa kepribadian (psikotes) */
+function anKepribadian(x){const s=x.s;if(!s)return '<p class="narasi" style="color:var(--warn)">Psikotes belum masuk, jadi analisa kepribadian belum bisa dibuat.</p>';
+  const nm=(x.bio&&x.bio.a.panggilan)||x.nama.split(' ')[0],dc=s.dc,pp=s.pp.s,kr=s.kr,P_=PSI.PD;
+  const top=P_.map(d=>({d,v:pp[d.c]})).sort((a,b)=>b.v-a.v),hi=top.filter(t=>t.v>=7).slice(0,4),lo=top.filter(t=>t.v<=2).slice(-3);
+  const hiL=(hi.length?hi:top.slice(0,3)),loL=(lo.length?lo:top.slice(-2));
+  const nvT=s.nv.pct>=75?'di atas rata-rata: cepat menangkap pola dan aturan baru':s.nv.pct>=25?'setara rata-rata orang dewasa: cukup untuk memahami prosedur dan pola kerja dengan contoh yang jelas':'di bawah rata-rata: lebih nyaman dengan contoh konkret dan langkah kerja yang jelas';
+  const rows=[
+   ['🧭 Gaya perilaku',`${esc(nm)} bergaya <b>${esc(dc.pu)}</b>, yaitu ${esc(PSI.getTypeShortDesc(dc.pu).toLowerCase())}. ${esc(PSI.buildKarakteristikUmum(dc.g3))}`],
+   ['🔥 Dorongan & cara kerja yang disukai',`Paling menonjol pada ${hiL.map(t=>`<b>${esc(t.d.n.toLowerCase())}</b> (${t.v}/9)`).join(', ')}: ${esc(hiL[0].d.hi.charAt(0).toLowerCase()+hiL[0].d.hi.slice(1))} Paling rendah pada ${loL.map(t=>`<b>${esc(t.d.n.toLowerCase())}</b> (${t.v}/9)`).join(', ')}: ${esc(loL[loL.length-1].d.lo.charAt(0).toLowerCase()+loL[loL.length-1].d.lo.slice(1))}`],
+   ['⚡ Sikap kerja',kr?`Saat bekerja cepat dan berulang, profilnya <b>${esc(kr.prof.n)}</b>: ${esc(kr.prof.d)} Kecepatan ${esc(KN(kr.kat.panker).toLowerCase())}, ketelitian ${esc(KN(kr.kat.tianker).toLowerCase())}, daya tahan ${esc(KN(kr.kat.hanker).toLowerCase())} (${esc(kr.pola.nama.toLowerCase())}).`:'Data Tes Cepat Cermat tidak tersedia.'],
+   ['🧩 Cara berpikir',`Kemampuan penalaran ${nvT} (benar ${s.nv.raw} dari 39, persentil ${s.nv.pct}).`],
+   ['📏 Sikap terhadap aturan & atasan',`Kepatuhan <b>${esc(s.pt.lv.toLowerCase())}</b> (rata-rata ${fmt1(s.pt.v)}/9). ${pp.F>=6?'Cenderung loyal dan mengikuti keputusan atasan. ':pp.F<=3?'Tidak otomatis mengikuti keputusan atasan; perlu alasan yang jelas. ':''}${pp.W>=6?'Nyaman dengan aturan dan prosedur yang tegas. ':pp.W<=3?'Kurang suka diatur ketat dan lebih senang kebebasan. ':''}${pp.C>=6?'Rapi dan teratur. ':pp.C<=3?'Kurang memperhatikan kerapian dan keteraturan. ':''}${pp.N>=6?'Gigih menuntaskan tugas.':pp.N<=3?'Mudah berpindah sebelum tugas tuntas.':''}`],
+   ['😰 Saat tertekan',`Potensi stres: <b style="color:${dc.stress.pc}">${esc(dc.stress.potensi.split(' - ')[0])}</b>${dc.stress.potensi.split(' - ')[1]?' ('+esc(dc.stress.potensi.split(' - ')[1])+')':''}. ${dc.stress.spesial.length?'Pola khusus: '+esc(dc.stress.spesial.join(', '))+'. Tanyakan kondisi dan beban kegiatannya saat ini.':'Tidak ada pola tekanan khusus.'} ${pp.E>=6?'Mampu menahan emosi di lingkungan kerja.':pp.E<=3?'Emosinya cenderung mudah terlihat.':''}`]];
+  return `<div class="anrows">${rows.map(r=>`<div class="anr"><h4>${r[0]}</h4><p>${r[1]}</p></div>`).join('')}</div>`}
+
+/* analisa komprehensif (psikotes + portofolio) */
+function anKomprehensif(x){const s=x.s,N=x.N,b=x.bio&&x.bio.a,K=[],W=[];
+  if(N){if(N.p.n>=70)K.push(`Portofolio kuat (${N.p.n}/100): pengalaman ${esc((b.lama||'—').toLowerCase())}, ${esc(b.jml_akun||'—')} akun dikelola, follower terbesar ${esc(b.follower||'—')}.`);
+    else if(N.p.n<45)W.push(`Portofolio masih tipis (${N.p.n}/100): pengalaman ${esc((b.lama||'—').toLowerCase())}. Minta bukti karya tambahan.`);
+    else K.push(`Portofolio cukup (${N.p.n}/100) dengan pengalaman ${esc((b.lama||'—').toLowerCase())}.`);
+    if(/Rutin|Pernah mengelola/.test(b.ads||''))K.push('Berpengalaman mengelola iklan berbayar ('+esc(b.ads)+').');
+    if(N.d.n>=80)K.push(`Pemahaman digital marketing sangat baik (${N.d.ok}/${N.d.tot} soal benar).`);else if(N.d.n<65)W.push(`Pemahaman digital marketing masih kurang (${N.d.ok}/${N.d.tot} benar): uji cara membaca data insight.`);
+    if(N.pr.n>=60)K.push(`Mampu memproduksi konten foto/video sendiri (skor produksi ${N.pr.n}).`);else if(N.pr.n<40)W.push(`Kemampuan produksi foto/video terbatas (skor ${N.pr.n}), padahal ini nilai plus yang dicari.`);
+    if(!isURL(b.link_porto))W.push('Link portofolio tidak bisa dibuka: minta dikirim ulang.');
+    const c1=x.g.items.find(i=>i.k==='C1'&&i.on);if(c1)W.push('Cenderung ingin tampil baik saat mengisi biodata: cocokkan klaim dengan bukti nyata.');
+    const c2=x.g.items.find(i=>i.k==='C2'&&i.on);if(c2)W.push('Menilai kemampuan diri lebih tinggi daripada hasil tesnya.');
+    if(N.k.n<60)W.push(`Kesediaan & komitmen tergolong ${esc(N.k.lv.toLowerCase())} (${N.k.n}/100).`)}
+  if(s){const pp=s.pp.s,kr=s.kr;
+    if(s.nv.pct>=75)K.push(`Penalaran di atas rata-rata (persentil ${s.nv.pct}): cepat belajar dan membaca data.`);else if(s.nv.pct<25)W.push(`Penalaran di bawah rata-rata (persentil ${s.nv.pct}): butuh arahan dan contoh yang jelas.`);
+    if(kr){if(kr.prof.n==='Cepat & Teliti')K.push('Sikap kerja cepat dan teliti: produktif mengelola banyak konten.');
+      if(kr.kat.tianker<=2)W.push('Ketelitian rendah saat bekerja cepat: risiko salah ketik caption, salah jadwal, atau salah data.');
+      if(kr.kat.hanker<=2)W.push('Daya tahan menurun di akhir: perlu jeda saat produksi panjang.')}
+    if(s.pt.lv==='Tinggi')K.push('Siap mengikuti aturan dan arahan atasan, sesuai kebutuhan utama PT DAS.');else if(s.pt.lv==='Rendah')W.push('Kesiapan mengikuti aturan rendah: wajib didalami, karena disiplin dan patuh aturan adalah syarat PT DAS.');
+    if(pp.Z>=7)K.push('Kreatif dan senang mencoba hal baru.');if(pp.N>=7)K.push('Gigih menuntaskan pekerjaan.');if(pp.A>=7)K.push('Terdorong mencapai target tinggi.');
+    if(pp.C<=3)W.push('Kurang suka keteraturan: perlu kalender konten dan checklist.');if(pp.K>=7&&pp.E<=3)W.push('Mudah bersikap keras dan emosinya mudah terlihat saat tidak setuju.');
+    if(x.pp&&x.pp.blur>=20)W.push(`Keluar halaman ${x.pp.blur}× saat psikotes: kesungguhan dan keaslian pengerjaan perlu dicek.`);
+    if(s.dc.stress.spesial.length)W.push('Pola DISC menunjukkan tekanan/kelelahan saat tes.')}
+  const fit=s?PSI.dmFit(s.dc.g3):null;
+  const need=[['Portofolio bagus',N?(N.p.n>=70?'✅ kuat':N.p.n>=45?'🟡 cukup':'🔴 lemah')+` (${N.p.n})`:'—'],['Nilai plus foto/video/editing',N?(N.pr.n>=60?'✅ ada':N.pr.n>=40?'🟡 sebagian':'🔴 terbatas')+` (${N.pr.n})`:'—'],['Disiplin & patuh aturan',s?(s.pt.lv==='Tinggi'?'✅ tinggi':s.pt.lv==='Cukup'?'🟡 cukup':'🔴 rendah')+` (${fmt1(s.pt.v)}/9)`:'—'],['Ketelitian kerja',s&&s.kr?(s.kr.kat.tianker>=4?'✅ ':s.kr.kat.tianker>=3?'🟡 ':'🔴 ')+esc(KN(s.kr.kat.tianker).toLowerCase()):'—'],['Penalaran',s?(s.nv.pct>=75?'✅ ':s.nv.pct>=25?'🟡 ':'🔴 ')+'persentil '+s.nv.pct:'—']];
+  const major=W.filter(w=>/aturan rendah|tipis|Keluar halaman|tidak bisa dibuka/.test(w)).length;
+  let vd,vc;if(x.gugur){vd='Tidak memenuhi syarat';vc='#B3121F'}else if(!x.full){vd='Belum bisa disimpulkan: '+(x.bio?'psikotes':'biodata')+' belum masuk';vc='var(--warn)'}
+  else if(x.F>=65&&major===0){vd='Sangat layak dipanggil wawancara';vc='#1F7A3A'}else if(x.F>=60&&major<=1){vd='Layak dipertimbangkan, dalami catatan di bawah saat wawancara';vc='#2E6B33'}else if(x.F>=55){vd='Cadangan: pertimbangkan bila kuota belum terpenuhi';vc='var(--warn)'}else{vd='Kurang disarankan untuk tahap berikutnya';vc='#B3121F'}
+  return `<div class="verdict" style="border-color:${vc}"><small>Kesimpulan sementara</small><b style="color:${vc}">${esc(vd)}</b><span>${x.F!=null?`Nilai akhir ${x.F}${x.rank?` · peringkat ${x.rank} dari ${V().filter(y=>y.rank).length}`:''}`:''}</span></div>
+   <div class="hl" style="margin-top:12px"><div><h4 style="margin:0 0 6px">💪 Kekuatan untuk posisi Digital Marketing</h4>${K.length?`<ul class="impl">${K.map(k=>`<li>${k}</li>`).join('')}</ul>`:'<p class="small-m">Belum ada kekuatan menonjol yang terbaca dari data.</p>'}</div>
+    <div><h4 style="margin:0 0 6px">⚠️ Perlu diwaspadai</h4>${W.length?`<ul class="impl">${W.map(k=>`<li style="color:var(--warn)">${k}</li>`).join('')}</ul>`:'<p class="small-m">Tidak ada catatan risiko yang menonjol.</p>'}</div></div>
+   <h4 style="margin:14px 0 6px">🎯 Kecocokan dengan kebutuhan PT DAS</h4><div class="needg">${need.map(n=>`<div><small>${esc(n[0])}</small><b>${n[1]}</b></div>`).join('')}</div>
+   ${fit?`<p class="narasi" style="margin-top:10px"><b>Peran yang paling pas:</b> ${esc(lst(fit.p.slice(0,3).map(t=>t.toLowerCase())))}. <b>Fokus pembinaan:</b> ${esc(fit.b.join(' '))}</p>`:''}
+   <p class="small-m">Kesimpulan ini dibuat otomatis dari nilai dan tanda pada kedua tes, sebagai bahan diskusi. Keputusan tetap melalui pengecekan karya, tugas produksi, dan wawancara.</p>`}
+
 function vDetail(){const Vw=$('#view');const x=P.find(y=>y.id===SEL);if(!x){SEL=null;render();return}
-  const a=x.a,b=x.bio&&x.bio.a,s=x.s,N=x.N;
-  const meta=[b?esc((b.jenjang||'')+' '+(b.jurusan||'')):esc(x.psi.a.pend||''),b&&esc(b.kampus||''),b&&age(b.tgl_lahir)&&age(b.tgl_lahir)+' tahun',b&&esc(b.domisili||''),a.wa&&'WA '+esc(a.wa),b&&b.email&&esc(b.email)].filter(Boolean).join(' · ');
-  const kg=[N&&['Nilai biodata',N.n+'/100',N.p.lv+' portofolio'],N&&['Kompetensi DM',N.d.n+'/100',N.d.ok+' dari '+N.d.tot+' benar'],N&&['Portofolio',N.p.n+'/100',(b.lama||'—')+' pengalaman'],N&&['Produksi foto/video',N.pr.n+'/100',b.kamera||''],
-    s&&['Nilai psikotes',s.mix+'/100','indeks bantu'],s&&['Penalaran (NV)',s.nv.raw+'/39','persentil '+s.nv.pct+' · '+s.nv.cls],s&&['Cara kerja (Kraepelin)',s.kr?s.kr.prof.n:'—',s.kr?s.kr.pola.nama:''],s&&['DISC · Patuh aturan',s.dc.pu+' · '+s.pt.lv,'PAPI fit DM '+s.fit+'/100']].filter(Boolean);
+  if(SUB!=='gab'){const ok=(SUBS.find(s=>s[0]===SUB)||[])[2];if(!ok||!ok(x)){SUB='gab'}}
+  let body='';
+  if(SUB==='gab')body=detGab(x);
+  else if(SUB==='porto')body=detPorto(x);
+  else{const n={nv:1,kr:2,disc:3,papi:4}[SUB],f={nv:y=>y.s.nv.raw+y.s.nv.pct/1000,kr:y=>y.s.kr?y.s.kr.idx:-1,disc:null,papi:y=>y.s.fit}[SUB];
+    body=`<div class="row noprint" style="justify-content:space-between;margin-bottom:8px">${f?rankIn(x,y=>y.psi&&(SUB!=='kr'||y.s.kr),f):'<span></span>'}<button class="btn btn-s btn-sm" type="button" data-sub="psi">Buka laporan psikotes lengkap (cetak PDF)</button></div>${psiSec(x,n)||'<div class="card empty"><b>Tidak ada data</b></div>'}`}
+  Vw.innerHTML=`${navRow(x)}${headCard(x)}${subTabs(x)}<div class="detbody">${body}</div>`;
+  bindNav()}
+function detGab(x){const b=x.bio&&x.bio.a,s=x.s,N=x.N;
+  const kg=[N&&['Nilai biodata',N.n+'/100','portofolio '+N.p.lv.toLowerCase()],N&&['Portofolio',N.p.n+'/100',(b.lama||'—')+' pengalaman'],N&&['Kompetensi DM',N.d.n+'/100',N.d.ok+' dari '+N.d.tot+' benar'],N&&['Produksi foto/video',N.pr.n+'/100',b.kamera||''],
+    s&&['Nilai psikotes',s.mix+'/100','indeks bantu'],s&&['Penalaran (NV)',s.nv.raw+'/39','persentil '+s.nv.pct+' · '+s.nv.cls],s&&['Cara kerja (Kraepelin)',s.kr?s.kr.prof.n:'—',s.kr?s.kr.pola.nama:''],s&&['DISC · Patuh aturan',s.dc.pu+' · '+s.pt.lv,'cocok posisi DM '+s.fit+'/100']].filter(Boolean);
   const fl=[...(x.g?x.g.items.filter(i=>i.on).map(i=>[i.gugur?'x':'w',i.k+' · '+i.n+': '+i.ev]):[]),...(x.pf?x.pf.map(f=>[f[0]==='w'?'w':'',f[1]]):[]),x.nameDiff&&['w','Nama di psikotes tertulis “'+x.psi.a.nama+'” (disambung lewat nomor WA)'],x.bp&&['','Biodata '+x.bp.mnt+' menit · keluar halaman '+x.bp.blur+'×'],x.pp&&['','Psikotes '+x.pp.mnt+' menit · keluar halaman '+x.pp.blur+'×']].filter(Boolean);
   const probes=[...(x.bio?BIO.probes(b):[]),...(x.psi?PSI.probes(psiE(x)):[])];
-  Vw.innerHTML=`${navRow(x)}${subTabs(x)}
-  <div class="card det-h">${avHTML(x,1)}<div style="flex:1;min-width:220px"><h2>${esc(x.nama)}${b&&b.panggilan?` <span style="color:var(--muted);font-weight:600;font-size:.7em">“${esc(b.panggilan)}”</span>`:''}</h2><div class="meta">${meta}</div><div class="meta" style="margin-top:6px">${stChip(x)}${x.rank?` <span class="fl">Peringkat ${x.rank} dari ${V().filter(y=>y.rank).length}</span>`:''}</div></div><div class="mixbig"><b>${x.F??'–'}</b><small>${x.F!=null?'Nilai akhir':'Belum lengkap'}</small></div></div>
-  <section class="card sec anl"><h3><span class="num">R</span>Ringkasan untuk Direksi</h3>
+  const tb=[['porto','🎨 Portofolio',N?N.p.n+'/100':null],['nv','🧩 NV',s?'P'+s.nv.pct:null],['kr','⚡ Kraepelin',s&&s.kr?s.kr.prof.n:null],['disc','🧭 DISC',s?s.dc.pu:null],['papi','🗂️ PAPI Kostick',s?'cocok '+s.fit:null],['bio','📋 Biodata',N?N.n+'/100':null]];
+  return `<section class="card sec anl"><h3><span class="num">1</span>Ringkasan</h3>
    <div class="kgrid">${kg.map(k=>`<div><small>${esc(k[0])}</small><b>${esc(k[1])}</b><span>${esc(k[2]||'')}</span></div>`).join('')}</div>
-   ${x.bio?`<p class="narasi"><b>Biodata:</b> ${esc(BIO.narasi(b))}</p>`:'<p class="narasi" style="color:var(--warn)">Biodata & portofolio belum masuk.</p>'}
-   ${x.psi?`<p class="narasi"><b>Psikotes:</b> ${esc(PSI.narasi(psiE(x)))}</p>`:'<p class="narasi" style="color:var(--warn)">Psikotes belum masuk.</p>'}
-   <p class="small-m">Nilai akhir = ${ST.w}% nilai biodata + ${100-ST.w}% nilai psikotes. Indeks bantu untuk mengurutkan; keputusan akhir tetap melalui tugas produksi konten dan wawancara.</p></section>
+   ${x.bio?`<p class="narasi"><b>Biodata & portofolio:</b> ${esc(BIO.narasi(b))}</p>`:'<p class="narasi" style="color:var(--warn)">Biodata & portofolio belum masuk.</p>'}
+   ${x.psi?`<p class="narasi"><b>Psikotes:</b> ${esc(PSI.narasi(psiE(x)))}</p>`:'<p class="narasi" style="color:var(--warn)">Psikotes belum masuk.</p>'}</section>
+  <section class="card sec anl"><h3><span class="num">2</span>Analisa kepribadian <small class="mut">· dari hasil psikotes</small></h3>${anKepribadian(x)}</section>
+  <section class="card sec anl"><h3><span class="num">3</span>Analisa komprehensif <small class="mut">· psikotes + portofolio</small></h3>${anKomprehensif(x)}</section>
+  <div class="card noprint"><h3>Lihat detail tiap tes</h3><div class="tgrid">${tb.map(t=>`<button type="button" class="tcb" data-sub="${t[0]}" ${t[2]==null?'disabled':''}><b>${t[1]}</b><span>${t[2]==null?'belum masuk':esc(t[2])}</span></button>`).join('')}</div></div>
   <div class="probe"><h3>Bahan pendalaman untuk wawancara</h3><ul>${probes.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
-  <div class="hl"><div class="card"><h3>Syarat, verifikasi & catatan</h3>${fl.length?`<ul class="impl">${fl.map(f=>`<li${f[0]==='x'?' style="color:#B3121F;font-weight:700"':f[0]==='w'?' style="color:var(--warn)"':''}>${f[0]==='w'||f[0]==='x'?'⚠ ':''}${esc(f[1])}</li>`).join('')}</ul>`:'<p>Tidak ada catatan.</p>'}</div>
-   <div class="card"><h3>Laporan lengkap</h3><p class="small-m" style="margin-top:0">Laporan individu persis seperti di Ruang Asesor masing-masing tes, lengkap dengan tombol cetak PDF.</p><div class="row" style="margin-top:10px"><button class="btn btn-p btn-sm" type="button" data-sub="bio" ${x.bio?'':'disabled'}>Buka laporan Biodata</button><button class="btn btn-p btn-sm" type="button" data-sub="psi" ${x.psi?'':'disabled'}>Buka laporan Psikotes</button></div>
-    ${x.bio&&x.psi?`<div class="kv" style="margin-top:14px"><div><small>Disambung lewat</small>${x.via==='wa'?'Nomor WhatsApp':'Nama'} · biodata masuk ${esc(fmtTime(x.bio.ts))} · psikotes masuk ${esc(fmtTime(x.psi.ts))}</div></div>`:''}</div></div>`;
-  bindNav()}
+  <div class="card"><h3>Syarat, verifikasi & catatan</h3>${fl.length?`<ul class="impl">${fl.map(f=>`<li${f[0]==='x'?' style="color:#B3121F;font-weight:700"':f[0]==='w'?' style="color:var(--warn)"':''}>${f[0]==='w'||f[0]==='x'?'⚠ ':''}${esc(f[1])}</li>`).join('')}</ul>`:'<p>Tidak ada catatan.</p>'}
+   ${x.bio&&x.psi?`<p class="small-m" style="margin:8px 0 0">Disambung lewat ${x.via==='wa'?'nomor WhatsApp':'nama'} · biodata masuk ${esc(fmtTime(x.bio.ts))} · psikotes masuk ${esc(fmtTime(x.psi.ts))}</p>`:''}</div>`}
+function detPorto(x){const b=x.bio.a,N=x.N;
+  const sec=grab(BIO,Object.assign({},x.bio),t=>{const c=[...t.querySelectorAll('.card')].find(c=>{const h=c.querySelector('h3');return h&&/Portofolio & bukti karya/.test(h.textContent)});const p=[...t.querySelectorAll('section.card.sec')].find(c=>{const h=c.querySelector('h3');return h&&/Pengalaman & Portofolio/.test(h.textContent)});return (c?c.outerHTML:'')+(p?p.outerHTML:'')});
+  return `<div class="row noprint" style="justify-content:space-between;margin-bottom:8px">${rankIn(x,y=>y.bio,y=>y.N.p.n)}<button class="btn btn-s btn-sm" type="button" data-sub="bio">Buka laporan biodata lengkap (cetak PDF)</button></div>
+   <section class="card sec anl"><h3><span class="num">🎨</span>Portofolio & pengalaman</h3>
+    <div class="kgrid"><div><small>Skor portofolio</small><b>${N.p.n}/100</b><span>${esc(N.p.lv)}</span></div><div><small>Pengalaman medsos</small><b>${esc(b.lama||'—')}</b><span>${esc(b.jml_akun||'—')} akun · follower ${esc(b.follower||'—')}</span></div><div><small>Iklan berbayar</small><b style="font-size:15px">${esc(b.ads||'—')}</b><span>${esc(b.ads_budget||'')}</span></div><div><small>Produksi foto/video</small><b>${N.pr.n}/100</b><span>${N.pr.vid} aplikasi video · ${N.pr.fot} aplikasi foto</span></div></div>
+    <h4 style="margin:12px 0 6px">Rincian skor portofolio</h4>${barsHTML(N.p.part.map(p=>({l:p[0],v:p[1]/p[2]*100,t:Math.round(p[1])+'/'+p[2]})),100,'g')}
+    <p class="narasi" style="margin-top:10px">${N.p.n>=70?'Portofolio tergolong kuat: pengalaman dan bukti karyanya memadai untuk posisi Digital Marketing.':N.p.n>=45?'Portofolio tergolong cukup: ada pengalaman, tetapi sebagian bukti (link karya, angka hasil kampanye, atau iklan berbayar) masih perlu dilengkapi.':'Portofolio masih tipis: bukti pengalaman dan karya belum memadai. Minta contoh karya tambahan sebelum memutuskan.'} ${isURL(b.link_porto)?'Buka link portofolio di bawah untuk menilai mutu visual dan konsistensi karyanya.':'Link portofolio tidak bisa dibuka: minta dikirim ulang.'}</p></section>${sec}`}
 
 function vKualitas(){const Vw=$('#view');const all=P,vis=V();
   const dupB=ST.bio.length-dedupe(ST.bio).length,dupP=ST.psi.length-dedupe(ST.psi).length;
@@ -1662,12 +1931,15 @@ function vKualitas(){const Vw=$('#view');const all=P,vis=V();
   bindOpen(Vw)}
 
 function vMetode(){$('#view').innerHTML=`<div class="card dp" style="max-width:none"><h3>Metode & panduan tafsir</h3>
-  <p>Dasbor ini menggabungkan dua tes seleksi posisi Digital Marketing program MagangHub PT DAS 2026. Skor tiap tes dihitung dengan rumus yang <b>sama persis</b> dengan Ruang Asesor di masing-masing tautan tes.</p>
+  <p>Dasbor ini menggabungkan dua tes seleksi posisi Digital Marketing program MagangHub PT DAS 2026. Skor tiap tes dihitung dengan rumus yang <b>sama persis</b> dengan Ruang Asesor di masing-masing tautan tes. <b>Lulusan D3 dan S1 diperlakukan sama.</b></p>
   <ul><li><b>Nilai biodata (0–100)</b> = 40% portofolio & pengalaman + 35% kompetensi digital marketing (25 soal, 5 pilihan) + 15% produksi foto/video + 10% kesediaan & komitmen.</li>
-  <li><b>Tidak memenuhi syarat</b> bila menolak ketentuan wajib atau bukan lulusan sarjana (S1/D4/S2), berapa pun nilainya. <b>Perlu verifikasi</b> bila ada tanda: keinginan tampil baik tinggi, klaim kemampuan melebihi skor, atau link portofolio tidak bisa dibuka.</li>
+  <li><b>Tidak memenuhi syarat</b> hanya bila menolak ketentuan wajib, berapa pun nilainya. <b>Perlu verifikasi</b> bila ada tanda: keinginan tampil baik tinggi, klaim kemampuan melebihi skor, atau link portofolio tidak bisa dibuka.</li>
   <li><b>Nilai psikotes (0–100)</b> = 40% persentil Tes Pola Gambar (NV) + 30% indeks Tes Cepat Cermat (Kraepelin) + 30% kecocokan preferensi kerja PAPI dengan posisi DM.</li>
-  <li><b>DISC</b> dan <b>Patuh aturan</b> (rata-rata PAPI F·W·C·N) dipakai sebagai bahan wawancara, tidak masuk nilai.</li>
+  <li><b>DISC</b> dan <b>Patuh aturan</b> (rata-rata PAPI F·W·C·N) dipakai sebagai bahan analisa dan wawancara, tidak masuk nilai.</li>
   <li><b>Nilai akhir</b> = bobot biodata × nilai biodata + bobot psikotes × nilai psikotes (bawaan 50 : 50, bisa diganti di tab Peringkat). Hanya dihitung bila kedua tes sudah masuk.</li>
+  <li><b>Hasil per tes</b> (Biodata, Portofolio, NV, Kraepelin, DISC, PAPI Kostick): menampilkan semua peserta di satu tes, bisa diurutkan dengan klik judul kolom, lengkap dengan analisa kelompok.</li>
+  <li><b>Analisa kepribadian</b> di halaman peserta disusun dari DISC, PAPI, Kraepelin, dan NV. <b>Analisa komprehensif</b> menggabungkan psikotes dengan portofolio, kompetensi DM, dan produksi untuk menilai kecocokan dengan kebutuhan PT DAS: portofolio bagus, nilai plus foto/video/editing, serta disiplin & patuh aturan.</li>
+  <li><b>Kesimpulan sementara:</b> sangat layak = nilai akhir ≥ 65 tanpa catatan berat; layak dipertimbangkan = ≥ 60; cadangan = ≥ 55. Catatan berat: patuh aturan rendah, portofolio tipis, link portofolio tidak bisa dibuka, atau sering keluar halaman saat psikotes.</li>
   <li><b>Penyambungan data:</b> 8 angka terakhir nomor WA, lalu nama. Kiriman ganda dari orang yang sama digabung dan yang terbaru dipakai.</li>
   <li><b>${SHORT} besar</b> = ${SHORT} nilai akhir tertinggi di antara peserta yang lengkap dan memenuhi syarat, sebagai bahan memilih peserta tahap tugas produksi dan wawancara.</li></ul>
   <p class="small-m">Semua nilai adalah indeks bantu untuk mengurutkan dan berdiskusi, bukan penentu tunggal. Data dibuka hanya di perangkat ini dengan kata sandi tim; menyembunyikan peserta di dasbor tidak menghapus data di Google Sheet.</p></div>`}
